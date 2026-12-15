@@ -49,19 +49,15 @@ A Negative Answer to Crouzeix's Open Problem 14 at \texorpdfstring{$d = 2$}{d = 
 \maketitle
 
 \begin{abstract}
-In his 2016 survey on numerical-range spectral constants (\emph{SIAM J. Matrix Anal. Appl.} 37(1), Section~11, Open Problem~14), Michel Crouzeix asked whether, for a convex domain $\Omega \subset \C$ symmetric with respect to the real axis ($\overline{\Omega} = \Omega$), restricting the matrices $A$ to have real entries changes the finite-dimensional spectral constants $C(\Omega, d)$ or $C_{cb}(\Omega, d)$, and more generally whether extremizers realizing $C(\Omega, d)$ inherit properties from the symmetries of $\Omega$. We settle the question in dimension $d = 2$ (for both the scalar and completely bounded constants) and record the contrasting dimension-free equality, while the finite-dimensional problem for $d \ge 3$ remains open.
+In his 2016 survey on numerical-range spectral constants (\emph{SIAM J. Matrix Anal. Appl.} 37(1), Section~11, Open Problem~14), Michel Crouzeix asked whether, for a convex domain $\Omega \subset \C$ symmetric with respect to the real axis ($\overline{\Omega} = \Omega$), restricting the matrices $A$ to have real entries changes the finite-dimensional spectral constants $C(\Omega, d)$ or $C_{cb}(\Omega, d)$, and more generally whether extremizers realizing $C(\Omega, d)$ inherit properties from the symmetries of $\Omega$. We settle the first question negatively at $d = 2$ (for both $C$ and $C_{cb}$), establish failure of both $\Z_2$ symmetries for all high-value $2 \times 2$ matrices on an explicit doubly symmetric family, and contrast this with the dimension-free equality $C_{\R}(\Omega) = C(\Omega)$ and $C_{\R, cb}(\Omega) = C_{cb}(\Omega)$ obtained via standard realification ($C(\Omega, d) \le C_{\R}(\Omega, 2d) \le C(\Omega, 2d)$); the finite-dimensional question for $d \ge 3$ remains open.
 
-First, for every real-symmetric convex domain $\Omega = \overline{\Omega}$ and every $d \ge 1$, the standard realification construction gives $C(\Omega, d) \le C_{\R}(\Omega, 2d) \le C(\Omega, 2d)$ and $C_{cb}(\Omega, d) \le C_{\R, cb}(\Omega, 2d) \le C_{cb}(\Omega, 2d)$, so the dimension-free constants always agree: $C_{\R}(\Omega) = C(\Omega)$ and $C_{\R, cb}(\Omega) = C_{cb}(\Omega)$.
-
-Second, we give a self-contained algebraic proof via a rank-one Stein certificate of the $2 \times 2$ spectral constant formula $\psi_{\D}(B) = \psi_{cb,\D}(B) = \Psi(r, t) = \max\bigl(1, (t + \sqrt{t^2 + r^2})/(1 + \sqrt{1 - r^2})\bigr)$, yielding $C_{\R}(\Omega, 2) = C_{\R, cb}(\Omega, 2)$, $C(\Omega, 2) = C_{cb}(\Omega, 2)$, and the observation that for every $A \in \R^{2 \times 2}$ with $W(A) \subset \Omega = \overline{\Omega}$, $\psi_\Omega(A)$ is attained by a real-symmetric Blaschke factor $f(\bar{z}) = \overline{f(z)}$.
-
-Third, at $d = 2$, we prove that restricting to real matrices strictly lowers both $C(\Omega, 2)$ and $C_{cb}(\Omega, 2)$ uniformly across the continuum of smooth, real-analytic, strictly convex, doubly symmetric bounded domains $\Omega_\rho = \arctan(\rho\D)$: for every $\rho \in [\frac{49}{50}, 1)$,
+On the continuum of smooth, real-analytic, strictly convex, doubly symmetric bounded domains $\Omega_\rho = \arctan(\rho\D)$, we prove using an exact $2 \times 2$ rank-one Stein certificate, a two-branch analytic reduction, and exact-rational interval arithmetic that for every $\rho \in [\frac{49}{50}, 1)$,
 \[
 C_{\R}(\Omega_\rho, 2) = C_{\R, cb}(\Omega_\rho, 2) < \frac{1621}{1000} < \frac{1664}{1000} < C(\Omega_\rho, 2) = C_{cb}(\Omega_\rho, 2),
 \]
-and at $\rho = \frac{99}{100}$, $C_{\R}(\Omega_{99/100}, 2) < \frac{1605}{1000} < \frac{1707}{1000} < C(\Omega_{99/100}, 2)$. Moreover, for every $\rho \in [\frac{49}{50}, 1)$, every matrix $A \in \C^{2 \times 2}$ with $W(A) \subset \Omega_\rho$ satisfying $\psi_{\Omega_\rho}(A) \ge \frac{1621}{1000}$ (a non-empty set containing all maximizing sequences) fails to be unitarily similar to a real matrix, satisfies $\overline{W(A)} \ne W(A)$, and satisfies $-W(A) \ne W(A)$.
+and at $\rho = \frac{99}{100}$, $C_{\R}(\Omega_{99/100}, 2) < \frac{1605}{1000} < \frac{1707}{1000} < C(\Omega_{99/100}, 2)$. Consequently, for every $\rho \in [\frac{49}{50}, 1)$, every $A \in \C^{2 \times 2}$ with $W(A) \subset \Omega_\rho$ and $\psi_{\Omega_\rho}(A) \ge \frac{1621}{1000}$ (a non-empty set containing all but finitely many terms of every maximizing sequence) satisfies $\overline{W(A)} \ne W(A)$ and $-W(A) \ne W(A)$.
 
-Fourth, we prove analytically via Mittag-Leffler series and AM-GM that for the vertical strip $S_0 = \{|\re z| < \frac{\pi}{4}\}$, $C(S_0, 2) = C_{\R}(S_0, 2) = \max_{y > 0} F_0(y) \in [\frac{1587659298}{10^9}, \frac{158765930}{10^8}]$, refining the seventh decimal digit of Crouzeix's 2016 numerical estimate $1.5876598$. Combining this with Schwarz reflection and Poincar\'e metric distortion yields a completely computer-free proof that $C_{\R}(R_L, 2) < C(R_L, 2)$ for all sufficiently tall vertical rectangles $R_L = (-1, 1) \times (-L - 1, L + 1)$, with $C(R_L, 2) \ge \pi/(2\tanh(\pi/2)) > \frac{171268}{100000}$ for all $L > 0$ and $\lim_{L \to \infty} C_{\R}(R_L, 2) = C(S_0, 2)$. All interval certificates are independently checked by zero-float exact rational arithmetic, 50-digit \texttt{mpmath} scripts, and a pure \texttt{Init}-only Lean~4.36.0 formalization of the algebraic core.
+We also give a self-contained analytic proof (via an elementary compact maximum principle, Mittag-Leffler series, and AM-GM) that for the strip $S_0 = \{|\re z| < \frac{\pi}{4}\}$, $C(S_0, 2) = C_{\R}(S_0, 2) = \max_{y > 0} F_0(y) \in [\frac{1587659298}{10^9}, \frac{158765930}{10^8}]$, correcting the seventh decimal digit of the numerical value $1.5876598$ reported by Crouzeix in 2016. Combining this with Schwarz reflection and Poincar\'e metric distortion yields a completely computer-free proof that $C_{\R}(R_L, 2) < C(R_L, 2)$ for all sufficiently tall vertical rectangles $R_L = (-1, 1) \times (-L - 1, L + 1)$, where $C(R_L, 2) \ge \pi/(2\tanh(\pi/2)) > \frac{171268}{100000}$ for all $L > 0$ while $\lim_{L \to \infty} C_{\R}(R_L, 2) = C(S_0, 2)$. Companion verification scripts and a Lean~4 formalization of the algebraic core are publicly available.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -87,7 +83,7 @@ together with $C_{\R}(\Omega) := \sup_{d \ge 1} C_{\R}(\Omega, d)$ and $C_{\R, c
 
 \begin{remark}[Interior versus closure conventions]
 \label{rem:closure}
-If $\Omega = \overline{\Omega}$ is open and convex, choosing any base point $z_0 \in \Omega \cap \R$ and contracting $A_\delta := (1 - \delta) A + \delta z_0 I$ ($\delta \in (0, 1)$) maps every $A$ with $W(A) \subset \overline{\Omega}$ into $W(A_\delta) \subset \Omega$ while preserving $\R^{d \times d}$. Thus replacing $W(A) \subset \Omega$ and $f \in H^\infty(\Omega)$ by $W(A) \subset \overline{\Omega}$ and $f$ holomorphic on a neighborhood of $\overline{\Omega}$ (or $f \in A(\Omega)$ for bounded $\Omega$) leaves $C(\Omega, d)$, $C_{\R}(\Omega, d)$, $C_{cb}(\Omega, d)$, and $C_{\R, cb}(\Omega, d)$ unchanged. As in Crouzeix~\cite{Crouzeix2016}, $W(A)$ for $A \in \R^{d \times d}$ denotes the \emph{complex} numerical range $\{ \langle Av, v \rangle : v \in \C^d,\; \|v\|_2 = 1 \}$.
+If $\Omega = \overline{\Omega}$ is open and convex, choosing any base point $z_0 \in \Omega \cap \R$ and contracting $A_\delta := (1 - \delta) A + \delta z_0 I$ ($\delta \in (0, 1)$) maps every $A$ with $W(A) \subset \overline{\Omega}$ into $W(A_\delta) \subset \Omega$ while preserving $\R^{d \times d}$. Conversely, for any $f \in H^\infty(\Omega)$ with $\|f\|_{H^\infty(\Omega)} \le 1$, the dilated function $f_\delta(z) := f(z_0 + (1 - \delta)(z - z_0))$ is holomorphic on a neighborhood of $\overline{\Omega}$ (for bounded $\Omega$, and on $\overline{\Omega}$ in general, with $\|f_\delta\|_{H^\infty(\Omega)} \le 1$) and satisfies $f_\delta(A) = f(A_\delta) \to f(A)$ as $\delta \to 0^+$ whenever $\sigma(A) \subset \Omega$. Thus replacing $W(A) \subset \Omega$ and $f \in H^\infty(\Omega)$ by $W(A) \subset \overline{\Omega}$ and $f$ holomorphic on a neighborhood of $\overline{\Omega}$ (or $f \in A(\Omega)$ for bounded $\Omega$) leaves $C(\Omega, d)$, $C_{\R}(\Omega, d)$, $C_{cb}(\Omega, d)$, and $C_{\R, cb}(\Omega, d)$ unchanged. As in Crouzeix~\cite{Crouzeix2016}, $W(A)$ for $A \in \R^{d \times d}$ denotes the \emph{complex} numerical range $\{ \langle Av, v \rangle : v \in \C^d,\; \|v\|_2 = 1 \}$.
 \end{remark}
 
 In~\cite{Crouzeix2004,Crouzeix2007}, Crouzeix conjectured that $C(\Omega) \le 2$ for every convex domain $\Omega$, proved $C(\Omega, 2) \le 2$, and with Palencia~\cite{CrouzeixPalencia2017} established $C(\Omega) \le 1 + \sqrt{2}$; for the unit disk, the exact value $C(\D) = C_{cb}(\D) = 2$ is a classical theorem of Okubo and Ando~\cite{OkuboAndo1975} (see also~\cite{BadeaCrouzeixDelyon2006,Bickel2020,Malman2024}). In his 2016 survey~\cite{Crouzeix2016}, Crouzeix observed that numerical extremizers for the horizontal strip at $d = 2, 4$ appeared to be real and symmetric, and posed the following open problem in Section~11:
@@ -136,7 +132,7 @@ Then:
 \label{eq:Psi-formula}
 \psi_{\D}(B) = \psi_{cb,\D}(B) = \Psi(r, t) := \max\!\left(1,\; \frac{t + \sqrt{t^2 + r^2}}{1 + \sqrt{1 - r^2}}\right).
 \end{equation}
-Equivalently, for any simply connected proper open domain $\Omega \subsetneq \C$ with Riemann map $\varphi \colon \Omega \to \D$ and any $A \in \C^{2 \times 2}$ with $\sigma(A) \subset \Omega$, eigenvalues $z_1, z_2 \in \Omega$, and Schur off-diagonal norm $s = \bigl(\|A\|_F^2 - |z_1|^2 - |z_2|^2\bigr)^{1/2} \ge 0$, let $d_\Omega(z_1, z_2) := \artanh\bigl(\frac{|\varphi(z_2) - \varphi(z_1)|}{|1 - \overline{\varphi(z_1)}\varphi(z_2)|}\bigr)$ and $\lambda_\Omega(z_0) := \frac{|\varphi'(z_0)|}{1 - |\varphi(z_0)|^2}$ denote the Poincar\'e distance and metric density on $\Omega$, and set $\mu := s / |z_2 - z_1|$ when $z_1 \ne z_2$. Then
+Equivalently, for any simply connected proper open domain $\Omega \subsetneq \C$ with Riemann map $\varphi \colon \Omega \to \D$ and any $A \in \C^{2 \times 2}$ with $\sigma(A) \subset \Omega$, eigenvalues $z_1, z_2 \in \Omega$, and Schur off-diagonal norm $s = \bigl(\|A\|_F^2 - |z_1|^2 - |z_2|^2\bigr)^{1/2} \ge 0$, define the hyperbolic distance $d_\Omega(z_1, z_2) := \artanh\bigl(\frac{|\varphi(z_2) - \varphi(z_1)|}{|1 - \overline{\varphi(z_1)}\varphi(z_2)|}\bigr)$ (which equals half the standard curvature-$(-1)$ Poincar\'e distance, matching the metric density $\lambda_\Omega(z_0) := \frac{|\varphi'(z_0)|}{1 - |\varphi(z_0)|^2}$), and set $\mu := s / |z_2 - z_1|$ when $z_1 \ne z_2$. Then
 \begin{equation}
 \label{eq:poincare-form}
 \psi_\Omega(A) = \psi_{cb,\Omega}(A) =
@@ -196,7 +192,7 @@ C_{\R}(\Omega_{99/100}, 2) = C_{\R, cb}(\Omega_{99/100}, 2)
 
 \begin{corollary}[Asymmetry of High-Value $2 \times 2$ Matrices and Extremizers]
 \label{cor:sym-breaking}
-Let $\rho \in \bigl[\frac{49}{50}, 1\bigr)$. For every matrix $A \in \C^{2 \times 2}$ with $W(A) \subset \Omega_\rho$ satisfying $\psi_{\Omega_\rho}(A) \ge \frac{1621}{1000}$ (a non-empty set containing $A_\rho$ and every maximizing sequence for $C(\Omega_\rho, 2) = C_{cb}(\Omega_\rho, 2)$):
+Let $\rho \in \bigl[\frac{49}{50}, 1\bigr)$. For every matrix $A \in \C^{2 \times 2}$ with $W(A) \subset \Omega_\rho$ satisfying $\psi_{\Omega_\rho}(A) \ge \frac{1621}{1000}$ (a non-empty set containing $A_\rho$ and all but finitely many terms of every maximizing sequence for $C(\Omega_\rho, 2) = C_{cb}(\Omega_\rho, 2)$):
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
 \item $A$ is not unitarily similar to any real matrix, and $\overline{W(A)} \ne W(A)$;
 \item $-W(A) \ne W(A)$, so $A$ is not origin-symmetric either (even allowing tilted origin-centered ellipses).
@@ -208,7 +204,7 @@ The same conclusions hold for any boundary-touching matrix $A \in \C^{2 \times 2
 \label{thm:strip-rect}
 Let $S_0 := \{ z \in \C : |\re z| < \frac{\pi}{4} \}$ be the open vertical strip of width $\frac{\pi}{2}$, and for $L > 0$ let $R_L := (-1, 1) \times (-L - 1, L + 1)$ be the doubly symmetric vertical rectangle of aspect ratio $L + 1$.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
-\item \textup{(Self-contained exact strip constant and seventh-digit refinement)} The function
+\item \textup{(Self-contained exact strip constant and seventh-digit correction)} The function
 \[
 F_0(y) := \tanh(y)\!\left(\frac{\pi}{4y} + \sqrt{1 + \left(\frac{\pi}{4y}\right)^2}\right), \qquad y > 0,
 \]
@@ -218,7 +214,7 @@ has a unique critical point $y_* \in \bigl[\frac{6035325698}{10^{10}}, \frac{603
 C(S_0, 2) = C_{\R}(S_0, 2) = F_0(y_*) \in \left[\frac{1587659298}{10^9},\; \frac{158765930}{10^8}\right]
 \qquad \bigl(1.5876592981\dots\bigr).
 \end{equation}
-In particular, $C(S_0, 2) < 1.5876593 < 1.5876598$, refining the seventh decimal digit of the numerical value $1.5876598\dots$ reported in~\cite[Section~10]{Crouzeix2016}.
+Since $C(\Omega, 2)$ is invariant under affine similarities ($z \mapsto \frac{4i}{\pi} z$ maps $S_0$ onto the horizontal strip $\{|\im z| < 1\}$ used in~\cite[Section~10]{Crouzeix2016}), \eqref{eq:strip-const} gives $C(S_0, 2) < 1.5876593 < 1.5876598$, correcting the seventh decimal digit of the numerical estimate $1.5876598\dots$ reported in~\cite[Section~10]{Crouzeix2016}.
 \item \textup{(Asymptotic $\rho \to 1^-$ gap on $\Omega_\rho$)} As $\rho \to 1^-$,
 \begin{equation}
 \label{eq:asymp-omega}
@@ -347,13 +343,13 @@ Thus $\psi_\D(B_0) = \psi_{cb,\D}(B_0) = t = \Psi(0, t)$.
 \medskip\noindent\emph{Case 3: $r \in (0, 1)$ and $r^2 + t^2 > 1$.}
 Set $u := \sqrt{1 - r^2} \in (0, 1)$ and $v := \sqrt{t^2 + r^2} > 1$. Since $r^2 + t^2 > 1$, we have $t^2 > 1 - r^2 = u^2$, so both $t > u$ and $v > 1$ hold, giving $\Psi(r, t) = (t + v)/(1 + u) > 1$.
 
-\emph{Lower bound:} Let $m := r / (1 + u) \in (0, 1)$ be the hyperbolic midpoint of $0$ and $r$ in $\D$. Direct algebra gives $(1 + u)^2(1 + m^2) = 2(1 + u)$, $1 - m r = u$, and $1 - m^2 = 2u/(1 + u)$, so $m_m(r) = m$, $m_m(0) = -m$, and
+\emph{Lower bound:} Let $m_0 := r / (1 + u) \in (0, 1)$ be the hyperbolic midpoint of $0$ and $r$ in $\D$. Direct algebra gives $(1 + u)^2(1 + m_0^2) = 2(1 + u)$, $1 - m_0 r = u$, and $1 - m_0^2 = 2u/(1 + u)$, so $m_{m_0}(r) = m_0$, $m_{m_0}(0) = -m_0$, and
 \[
-M := m_m(B_0) = \begin{pmatrix} -m & \tau \\ 0 & m \end{pmatrix}, \qquad \tau := \frac{t(1 - m^2)}{1 - m r} = \frac{2 t}{1 + u}.
+M := m_{m_0}(B_0) = \begin{pmatrix} -m_0 & \tau \\ 0 & m_0 \end{pmatrix}, \qquad \tau := \frac{t(1 - m_0^2)}{1 - m_0 r} = \frac{2 t}{1 + u}.
 \]
-The singular values of $M$ are $\sqrt{m^2 + \tau^2/4} \pm \tau/2$, so
+The singular values of $M$ are $\sqrt{m_0^2 + \tau^2/4} \pm \tau/2$, so
 \[
-\psi_\D(B_0) \ge \|M\| = \frac{\tau}{2} + \sqrt{m^2 + \frac{\tau^2}{4}} = \frac{t + \sqrt{r^2 + t^2}}{1 + u} = \frac{t + v}{1 + u} = \Psi(r, t).
+\psi_\D(B_0) \ge \|M\| = \frac{\tau}{2} + \sqrt{m_0^2 + \frac{\tau^2}{4}} = \frac{t + \sqrt{r^2 + t^2}}{1 + u} = \frac{t + v}{1 + u} = \Psi(r, t).
 \]
 
 \emph{Completely bounded upper bound:} Define real scalars
@@ -416,7 +412,7 @@ A matrix $A \in \C^{2 \times 2}$ satisfies $\overline{W(A)} = W(A)$ if and only 
 \begin{proof}
 If $A = U^* A_{\R} U$ with $A_{\R} \in \R^{2 \times 2}$ and $U$ unitary, then for every unit vector $v \in \C^2$, $\overline{\langle A_{\R} v, v \rangle} = \langle A_{\R} \bar{v}, \bar{v} \rangle \in W(A_{\R})$, so $\overline{W(A)} = W(A)$.
 
-Conversely, assume $\overline{W(A)} = W(A)$. By the Elliptical Range Theorem, $W(A)$ is a closed elliptical disk (possibly degenerate) whose foci are the eigenvalues $\{\lambda_1, \lambda_2\}$ of $A$ and whose minor axis length equals the Schur parameter $s := (\|A\|_F^2 - |\lambda_1|^2 - |\lambda_2|^2)^{1/2} \ge 0$. Conjugation invariance of $W(A)$ preserves the foci: $\{\bar{\lambda}_1, \bar{\lambda}_2\} = \{\lambda_1, \lambda_2\}$. If $\lambda_1, \lambda_2 \in \R$, then $A_{\R} := \begin{psmallmatrix} \lambda_1 & s \\ 0 & \lambda_2 \end{psmallmatrix} \in \R^{2 \times 2}$ shares the same eigenvalues and Schur parameter $s$. If $\lambda_{1,2} = x \pm i y$ with $x \in \R$ and $y > 0$, set $a := \frac{1}{2}(\sqrt{s^2 + 4y^2} + s) > 0$ and $b := \frac{1}{2}(\sqrt{s^2 + 4y^2} - s) > 0$; then $A_{\R} := \begin{psmallmatrix} x & a \\ -b & x \end{psmallmatrix} \in \R^{2 \times 2}$ has $\tr(A_{\R}) = 2x$, $\det(A_{\R}) = x^2 + ab = x^2 + y^2$, and $\|A_{\R}\|_F^2 - |\lambda_1|^2 - |\lambda_2|^2 = (a - b)^2 = s^2$. Since any two $2 \times 2$ complex matrices sharing the same unordered eigenvalues and Schur parameter $s$ are unitarily similar, $A$ is unitarily similar to $A_{\R}$.
+Conversely, assume $\overline{W(A)} = W(A)$. By the Elliptical Range Theorem~\cite[Chapter~1]{HornJohnson1991}, $W(A)$ is a closed elliptical disk (possibly degenerate) whose foci are the eigenvalues $\{\lambda_1, \lambda_2\}$ of $A$ and whose minor axis length equals the Schur parameter $s := (\|A\|_F^2 - |\lambda_1|^2 - |\lambda_2|^2)^{1/2} \ge 0$. Conjugation invariance of $W(A)$ preserves the foci: $\{\bar{\lambda}_1, \bar{\lambda}_2\} = \{\lambda_1, \lambda_2\}$. If $\lambda_1, \lambda_2 \in \R$, then $A_{\R} := \begin{psmallmatrix} \lambda_1 & s \\ 0 & \lambda_2 \end{psmallmatrix} \in \R^{2 \times 2}$ shares the same eigenvalues and Schur parameter $s$. If $\lambda_{1,2} = x \pm i y$ with $x \in \R$ and $y > 0$, set $a := \frac{1}{2}(\sqrt{s^2 + 4y^2} + s) > 0$ and $b := \frac{1}{2}(\sqrt{s^2 + 4y^2} - s) > 0$; then $A_{\R} := \begin{psmallmatrix} x & a \\ -b & x \end{psmallmatrix} \in \R^{2 \times 2}$ has $\tr(A_{\R}) = 2x$, $\det(A_{\R}) = x^2 + ab = x^2 + y^2$, and $\|A_{\R}\|_F^2 - |\lambda_1|^2 - |\lambda_2|^2 = (a - b)^2 = s^2$. Since any two $2 \times 2$ complex matrices sharing the same unordered eigenvalues and Schur parameter $s$ are unitarily similar, $A$ is unitarily similar to $A_{\R}$.
 \end{proof}
 
 \section{Uniform Continuum Separation on \texorpdfstring{$\Omega_\rho$}{Omega\_rho}: Proof of Theorem~\ref{thm:uniform-sep} and Corollary~\ref{cor:sym-breaking}}
@@ -439,7 +435,7 @@ For $g(w) = \arctan(w)$ on $\D$, we have $g'(w) = (1 + w^2)^{-1}$ and $g''(w) = 
 \[
 1 + \re\!\left(\frac{w g''(w)}{g'(w)}\right) = \re\!\left(\frac{1 - w^2}{1 + w^2}\right) = \frac{1 - |w|^4}{|1 + w^2|^2} > 0 \qquad \forall w \in \D.
 \]
-By Study's theorem, $g$ is univalent on $\D$ and maps every disk $\rho\D$ ($\rho \in (0, 1)$) onto a bounded, real-analytic, strictly convex domain. Since $g(-w) = -g(w)$ and $g(\bar{w}) = \overline{g(w)}$, $\Omega_\rho$ is doubly symmetric. For $z = x + i y$ with $|x| < \frac{\pi}{4}$,
+By Study's theorem~\cite[Chapter~2]{Pommerenke1992}, $g$ is univalent on $\D$ and maps every disk $\rho\D$ ($\rho \in (0, 1)$) onto a bounded, real-analytic, strictly convex domain. Since $g(-w) = -g(w)$ and $g(\bar{w}) = \overline{g(w)}$, $\Omega_\rho$ is doubly symmetric. For $z = x + i y$ with $|x| < \frac{\pi}{4}$,
 \[
 |\tan(x + i y)|^2 = \frac{\sin^2 x + \sinh^2 y}{\cos^2 x + \sinh^2 y} = \frac{\cosh(2y) - \cos(2x)}{\cosh(2y) + \cos(2x)},
 \]
@@ -453,27 +449,27 @@ Fix $\rho_0 := \frac{49}{50}$, $\eta := \frac{7}{10}$, and disk radius $R_0 := \
 \alpha_\rho := e^{-4 H_\rho} = \left(\frac{1 - \rho}{1 + \rho}\right)^2 \in \left(0,\, \alpha_0\right],
 \qquad \alpha_0 := \left(\frac{1 - \rho_0}{1 + \rho_0}\right)^2 = \frac{1}{9801}.
 \]
-Because $\varepsilon_\rho = \operatorname{sech}(2 H_\rho) = 2 e^{-2 H_\rho} / (1 + \alpha_\rho)$, substituting $y = H_\rho - s$ ($s \in \R$) gives
+Because $\varepsilon_\rho = \operatorname{sech}(2 H_\rho) = 2 e^{-2 H_\rho} / (1 + \alpha_\rho)$, substituting $y = H_\rho - \delta$ ($\delta \in \R$) gives
 \begin{equation}
 \label{eq:eps-cosh-alpha}
-\varepsilon_\rho \cosh\bigl(2(H_\rho - s)\bigr)
-= \frac{2 e^{-2 H_\rho}}{1 + \alpha_\rho} \cdot \frac{e^{2 H_\rho - 2s} + e^{-2 H_\rho + 2s}}{2}
-= \frac{e^{-2s} + \alpha_\rho e^{2s}}{1 + \alpha_\rho}.
+\varepsilon_\rho \cosh\bigl(2(H_\rho - \delta)\bigr)
+= \frac{2 e^{-2 H_\rho}}{1 + \alpha_\rho} \cdot \frac{e^{2 H_\rho - 2\delta} + e^{-2 H_\rho + 2\delta}}{2}
+= \frac{e^{-2\delta} + \alpha_\rho e^{2\delta}}{1 + \alpha_\rho}.
 \end{equation}
-For every $s > 0$, $e^{2s} > e^{-2s}$, so the right-hand side of \eqref{eq:eps-cosh-alpha} is strictly increasing in $\alpha_\rho \ge 0$:
+For every $\delta > 0$, $e^{2\delta} > e^{-2\delta}$, so the right-hand side of \eqref{eq:eps-cosh-alpha} is strictly increasing in $\alpha_\rho \ge 0$:
 \begin{equation}
 \label{eq:alpha-mono}
-\frac{e^{-2s} + \alpha_\rho e^{2s}}{1 + \alpha_\rho}
-\le \frac{e^{-2s} + \alpha_0 e^{2s}}{1 + \alpha_0}
-\qquad \forall s \ge 0,\; \forall \rho \in [\rho_0, 1).
+\frac{e^{-2\delta} + \alpha_\rho e^{2\delta}}{1 + \alpha_\rho}
+\le \frac{e^{-2\delta} + \alpha_0 e^{2\delta}}{1 + \alpha_0}
+\qquad \forall \delta \ge 0,\; \forall \rho \in [\rho_0, 1).
 \end{equation}
 Consider the nilpotent witness
 \[
 A_\rho := \begin{pmatrix} i(H_\rho - \eta) & 2 R_0 \\ 0 & i(H_\rho - \eta) \end{pmatrix},
 \]
-whose numerical range is the closed disk $\overline{D(i(H_\rho - \eta), R_0)}$ with boundary $x(\theta) = R_0\sin\theta$, $y(\theta) = H_\rho - s(\theta)$ where $s(\theta) := \eta + R_0\cos\theta$ ($\theta \in [-\pi, \pi]$). We have $2 R_0 = \frac{1254}{1000} < \frac{\pi}{2}$ (so $|x(\theta)| \le R_0 < \frac{\pi}{4}$) and $0 < \eta - R_0 = \frac{73}{1000} \le s(\theta) \le \eta + R_0 = \frac{1327}{1000} < H_{\rho_0} \approx 2.29756$. By evenness in $\theta$ and \eqref{eq:alpha-mono}, $\overline{W(A_\rho)} \subset \Omega_\rho$ holds uniformly for all $\rho \in [\rho_0, 1)$ provided
+whose numerical range is the closed disk $\overline{D(i(H_\rho - \eta), R_0)}$ with boundary $x(\theta) = R_0\sin\theta$, $y(\theta) = H_\rho - \delta(\theta)$ where $\delta(\theta) := \eta + R_0\cos\theta$ ($\theta \in [-\pi, \pi]$). We have $2 R_0 = \frac{1254}{1000} < \frac{\pi}{2}$ (so $|x(\theta)| \le R_0 < \frac{\pi}{4}$) and $0 < \eta - R_0 = \frac{73}{1000} \le \delta(\theta) \le \eta + R_0 = \frac{1327}{1000} < H_{\rho_0} \approx 2.29756$. By evenness in $\theta$ and \eqref{eq:alpha-mono}, $\overline{W(A_\rho)} \subset \Omega_\rho$ holds uniformly for all $\rho \in [\rho_0, 1)$ provided
 \[
-g(\theta) := \cos(2 R_0 \sin\theta) - \frac{e^{-2 s(\theta)} + \alpha_0 e^{2 s(\theta)}}{1 + \alpha_0} > 0 \qquad \forall \theta \in [0, \pi].
+g(\theta) := \cos(2 R_0 \sin\theta) - \frac{e^{-2 \delta(\theta)} + \alpha_0 e^{2 \delta(\theta)}}{1 + \alpha_0} > 0 \qquad \forall \theta \in [0, \pi].
 \]
 Certificate~1 in \texttt{verify/verify\_zero\_float.py} verifies $g(\theta) > 0$ on $[0, \pi]$ in $90$ exact rational interval boxes.
 
@@ -484,7 +480,7 @@ Computing $\psi_{\Omega_\rho}(A_\rho)$ via Proposition~\ref{prop:2x2-exact}(a) a
 = \frac{2 R_0 \rho}{\rho^2 \cosh^2(y_0) - \sinh^2(y_0)}
 = \frac{4 R_0 \rho}{1 + \rho^2} \cdot \frac{1}{1 - \varepsilon_\rho \cosh(2 y_0)}.
 \]
-Substituting \eqref{eq:eps-cosh-alpha} at $s = \eta$ gives the exact identity
+Substituting \eqref{eq:eps-cosh-alpha} at $\delta = \eta$ gives the exact identity
 \[
 \psi_{\Omega_\rho}(A_\rho)
 = \frac{4 R_0 \rho}{1 + \rho^2} \cdot \frac{1 + \alpha_\rho}{(1 - e^{-2\eta}) - \alpha_\rho (e^{2\eta} - 1)}.
@@ -554,7 +550,11 @@ which agrees identically with \eqref{eq:branch1-rt} at $\alpha = 0$. Setting $q 
 \label{eq:branch1-psi}
 \psi_{\Omega_\rho}(A) \le \Psi(r, t_{\max}) = \max\!\left(1,\; \frac{q\bigl(1 + \sqrt{1 - \alpha^2}\bigr)}{1 + \sqrt{1 - \alpha^2 q^2}}\right).
 \end{equation}
-Because $c_\rho = \frac{1 - \rho^2}{2\rho}$ is strictly decreasing in $\rho \in (0, 1)$ and $s(1 - \alpha^2)\sinc(s(1+\alpha))\sinc(s(1-\alpha)) \ge 0$ on $[0, \frac{\pi}{4}] \times [0, 1]$, we have $D(s, \alpha; \rho) \ge D(s, \alpha; \rho_0)$ for every $\rho \in [\rho_0, 1)$, so $q(s, \alpha; \rho) \le q(s, \alpha; \rho_0)$. By bi-monotonicity of $\Psi(r, t)$, bounding the relaxed expression over the $\rho$-independent box $(s, \alpha) \in [0, \frac{\pi}{4}] \times [0, 1]$ at $\rho_0$ yields a valid upper bound for all physical points $(s, \alpha) \in (0, \arctan\rho] \times [0, 1)$ uniformly across $\rho \in [\rho_0, 1)$. Note that the relaxed box contains the non-physical sliver $s \in (\arctan\rho_0, \frac{\pi}{4}]$ near $\alpha = 1$, where $r(s, \alpha; \rho_0)$ can exceed $1$ (since $r - 1 \approx 2s(1 - \alpha)(c_{\rho_0} - \cot 2s)$ and $c_{\rho_0} = \cot(2\arctan\rho_0)$); for every physical point, $r \in [0, 1)$ always holds so $1 + \sqrt{1 - r^2} \ge 1$, and our interval verifier rigorously applies the lower bound $1$ on the denominator whenever the upper endpoint of $r$ reaches $1$ (see Section~\ref{sec:verification}).
+Because $c_\rho = \frac{1 - \rho^2}{2\rho}$ is strictly decreasing in $\rho \in (0, 1)$ and $s(1 - \alpha^2)\sinc(s(1+\alpha))\sinc(s(1-\alpha)) \ge 0$ on $[0, \frac{\pi}{4}] \times [0, 1]$, we have $D(s, \alpha; \rho) \ge D(s, \alpha; \rho_0)$ for every $\rho \in [\rho_0, 1)$ whenever $D(s, \alpha; \rho_0) > 0$, whence $q(s, \alpha; \rho) \le q(s, \alpha; \rho_0)$ and $r(s, \alpha; \rho) \le \alpha\, q(s, \alpha; \rho_0)$. To avoid evaluating $\sqrt{1 - r^2}$ outside its real domain on the non-physical sliver $s \in (\arctan\rho_0, \frac{\pi}{4}]$ near $\alpha = 1$ (where $\alpha\, q(s, \alpha; \rho_0)$ can reach or exceed $1$), we define the extended majorant
+\[
+\widehat{\Psi}_1(s, \alpha; \rho_0) := \frac{q(s, \alpha; \rho_0)\bigl(1 + \sqrt{1 - \alpha^2}\bigr)}{1 + \sqrt{\max\bigl(0,\; 1 - \alpha^2 q(s, \alpha; \rho_0)^2\bigr)}}.
+\]
+For every physical point $(s, \alpha) \in (0, \arctan\rho] \times [0, 1)$ with $\rho \in [\rho_0, 1)$, we have $0 \le r(s, \alpha; \rho) < 1$ and $r(s, \alpha; \rho) \le \alpha\, q(s, \alpha; \rho_0)$, so $1 + \sqrt{1 - r(s, \alpha; \rho)^2} \ge 1 + \sqrt{\max(0, 1 - \alpha^2 q(s, \alpha; \rho_0)^2)}$ holds rigorously without exception (even when $\alpha\, q(s, \alpha; \rho_0) \ge 1$, where the denominator bound simply reduces to $1$). Therefore $\psi_{\Omega_\rho}(A) \le \max\bigl(1,\; \widehat{\Psi}_1(s, \alpha; \rho_0)\bigr)$ uniformly for all $\rho \in [\rho_0, 1)$ and all physical $(s, \alpha)$, so certifying $\widehat{\Psi}_1(\cdot, \cdot; \rho_0) < M$ on the $\rho$-independent box $[0, \frac{\pi}{4}] \times [0, 1]$ establishes $\psi_{\Omega_\rho}(A) < M$ uniformly for all $\rho \in [\rho_0, 1)$.
 
 Certificates~3a and~3b in \texttt{verify/verify\_zero\_float.py} verify on $[0, \frac{\pi}{4}] \times [0, 1]$:
 \begin{itemize}[leftmargin=2em]
@@ -655,23 +655,36 @@ for a fixed $\epsilon_0 > 0$ independent of $\delta$, contradicting the $\limsup
 
 Consider the vertical strip $S_0 = \{ z \in \C : |\re z| < \frac{\pi}{4} \}$ with Riemann map $\varphi_{S_0}(z) = \tan(z)$ onto $\D$.
 
-\medskip\noindent\emph{Step 1: Maximum-principle reduction to zero trace.}
-Let $A \in \C^{2 \times 2}$ satisfy $W(A) \subset S_0$, and let $f \in H^\infty(S_0)$ with $\|f\|_{H^\infty(S_0)} \le 1$. Writing $A = C + i B$ with $C = C^*$ and $B = B^*$, after unitary similarity we have $C = \diag(c_1, c_2)$ with $c_1, c_2 \in (-\frac{\pi}{4}, \frac{\pi}{4})$. As in~\cite[Section~10]{Crouzeix2016}, for each $k \in \{1, 2\}$ and all $|z| < \frac{\pi}{4} - |c_k|$, $W(A + z E_{kk}) \subset S_0$; by the maximum principle for the subharmonic function $z \mapsto \|f(A + z E_{kk})\|$, the supremum of $\|f(A)\|$ is approached as $c_k \to \pm \frac{\pi}{4}$. If $c_1 = c_2 = \pm \frac{\pi}{4}$, then $A$ is normal with spectrum on $\partial S_0$ and $\|f(A)\| \le 1$. Approaching $c_1 = \frac{\pi}{4}$, $c_2 = -\frac{\pi}{4}$ from the interior (Remark~\ref{rem:closure}) and translating vertically by $-i\frac{\tr B}{2} I_2$ (vertical translations induce M\"obius automorphisms $\tan(z + ic) = \frac{\tan z + i\tanh c}{1 - i\tanh c \tan z}$ of $\D$ and preserve $\psi_{S_0}$), we reduce to $\tr(A) = 0$.
+\medskip\noindent\emph{Step 1: Elementary compact maximum-principle reduction to zero trace.}
+The reduction of $C(S_0, d)$ to boundary real-part eigenvalues follows the strategy of Crouzeix~\cite[Section~10]{Crouzeix2016}; our new contributions in Part~(a) are the self-contained $d = 2$ justification below, the analytic proof of global $b = 0$ optimality in Step~2, and the 10-digit rational enclosure in Step~3.
 
-Thus the eigenvalues of $A$ have the form $z_1 = -\frac{b}{2} + i y$, $z_2 = \frac{b}{2} - i y$ with $b \in [0, \frac{\pi}{2})$ and $y \ge 0$ (by conjugation and sign symmetry), with $s_{\mathrm{off}} = \sqrt{c_0^2 - b^2}$ where $c_0 := \frac{\pi}{2}$ (and $s_{\mathrm{off}} < \sqrt{c_0^2 - b^2}$ for interior matrices). Using $\tan(z_2) - \tan(z_1) = \frac{\sin(z_2 - z_1)}{\cos(z_1)\cos(z_2)}$ and $1 - \overline{\tan(z_1)}\tan(z_2) = \frac{\cos(\bar{z}_1 + z_2)}{\cos(\bar{z}_1)\cos(z_2)}$ with $z_2 - z_1 = b - 2 i y$ and $\bar{z}_1 + z_2 = -2 i y$, the denominators $|\cos z_1 \cos z_2|$ cancel identically and give
+Let $A \in \C^{2 \times 2}$ satisfy $W(A) \subset S_0$ and let $f \in H^\infty(S_0)$ satisfy $\|f\|_{H^\infty(S_0)} \le 1$ and $\|f(A)\| > 1$ (if $\|f(A)\| \le 1$, the bound $\|f(A)\| \le F_0(y_*)$ is trivial). Writing $A = C + i B$ with $C = C^*$ and $B = B^*$, after unitary similarity we have $C = \diag(c_1, c_2)$ with $c_1, c_2 \in (-\frac{\pi}{4}, \frac{\pi}{4})$. Set $\varepsilon := \frac{1}{2}\min\bigl(\frac{\pi}{4} - |c_1|,\; \frac{\pi}{4} - |c_2|\bigr) > 0$. For $k = 1$, consider the perturbation $M_1(z) := A + z E_{11}$ on the closed vertical strip
+\[
+\Sigma_{1,\varepsilon} := \Bigl\{ z \in \C : \bigl|c_1 + \re z\bigr| \le \tfrac{\pi}{4} - \varepsilon \Bigr\}
+\]
+(which contains $z = 0$). For every $z \in \Sigma_{1,\varepsilon}$, $\re M_1(z) = \diag(c_1 + \re z, c_2)$ has both eigenvalues in $[-\frac{\pi}{4} + \varepsilon, \frac{\pi}{4} - \varepsilon]$, so $W(M_1(z)) \subset S_0$ and the Schur off-diagonal parameter of $M_1(z)$ satisfies $s_{\mathrm{off}}(z) \le \frac{\pi}{2}$. Moreover, as $|\im z| \to \infty$ inside $\Sigma_{1,\varepsilon}$, $\tr M_1(z) = \tr A + z$ grows linearly while the $(2, 2)$ entry remains fixed, so the eigenvalue separation $|z_2(z) - z_1(z)|$ grows linearly with $|\im z|$ (by Gershgorin's disk theorem, one eigenvalue stays near $c_2 + i b_{22}$ and the other near $c_1 + i b_{11} + z$). Hence $\mu(z) = s_{\mathrm{off}}(z)/|z_2(z) - z_1(z)| \to 0$ uniformly as $|\im z| \to \infty$ in $\Sigma_{1,\varepsilon}$, and Proposition~\ref{prop:2x2-exact}(a) gives
+\[
+\limsup_{|\im z| \to \infty,\; z \in \Sigma_{1,\varepsilon}} \|f(M_1(z))\|
+\le \limsup_{|\im z| \to \infty,\; z \in \Sigma_{1,\varepsilon}} \psi_{S_0}\bigl(M_1(z)\bigr) \le 1.
+\]
+Choose $R > 0$ large enough that $\|f(M_1(z))\| < \|f(A)\|$ whenever $z \in \Sigma_{1,\varepsilon}$ and $|\im z| = R$. Because $z \mapsto \|f(M_1(z))\| = \sup_{\|u\|=\|v\|=1} |\langle f(M_1(z))u, v \rangle|$ is continuous and subharmonic on $\Sigma_{1,\varepsilon}$, the maximum principle on the compact rectangle $\Sigma_{1,\varepsilon} \cap \{|\im z| \le R\}$ produces a point $z_1^* \in \partial \Sigma_{1,\varepsilon}$ (hence $c_1 + \re z_1^* = \pm(\frac{\pi}{4} - \varepsilon)$) such that $A^{(1)} := M_1(z_1^*)$ satisfies $W(A^{(1)}) \subset S_0$ and $\|f(A^{(1)})\| \ge \|f(A)\| > 1$.
+
+Applying the identical argument to $M_2(z) := A^{(1)} + z E_{22}$ on $\Sigma_{2,\varepsilon} := \{ z \in \C : |c_2 + \re z| \le \frac{\pi}{4} - \varepsilon \}$ produces $A^{(2)} = C^{(2)} + i B^{(2)}$ with $W(A^{(2)}) \subset S_0$, $C^{(2)} = \diag\bigl(\pm(\frac{\pi}{4} - \varepsilon),\, \pm(\frac{\pi}{4} - \varepsilon)\bigr)$, and $\|f(A^{(2)})\| \ge \|f(A)\| > 1$. If the two diagonal entries of $C^{(2)}$ had the same sign, then $C^{(2)}$ would be a real scalar multiple of $I_2$, making $A^{(2)}$ normal and forcing $\|f(A^{(2)})\| \le \|f\|_{H^\infty(S_0)} \le 1$, a contradiction. Thus the two entries have opposite signs, so $\tr C^{(2)} = 0$. Translating vertically by $-i\frac{\tr B^{(2)}}{2} I_2$ (vertical translations induce M\"obius automorphisms $\tan(z + ic) = \frac{\tan z + i\tanh c}{1 - i\tanh c \tan z}$ of $\D$ and preserve $\psi_{S_0}$) yields an interior matrix $\widetilde{A} \in \C^{2 \times 2}$ with $W(\widetilde{A}) \subset S_0$, $\tr \widetilde{A} = 0$, $\re \widetilde{A}$ having eigenvalues $\pm(\frac{\pi}{4} - \varepsilon)$, and $\|f(A)\| \le \|f(A^{(2)})\| \le \psi_{S_0}(\widetilde{A})$.
+
+Writing the eigenvalues of $\widetilde{A}$ as $z_1 = -\frac{b}{2} + i y$, $z_2 = \frac{b}{2} - i y$ with $b \in [0, \frac{\pi}{2} - 2\varepsilon] \subset [0, c_0)$ ($c_0 := \frac{\pi}{2}$) and $y \ge 0$ (by conjugation and sign symmetry), the Hermitian-part eigenvalues $\pm(\frac{\pi}{4} - \varepsilon)$ give the Schur parameter $s_{\mathrm{off}} = \sqrt{(c_0 - 2\varepsilon)^2 - b^2} < \sqrt{c_0^2 - b^2}$. Using $\tan(z_2) - \tan(z_1) = \frac{\sin(z_2 - z_1)}{\cos(z_1)\cos(z_2)}$ and $1 - \overline{\tan(z_1)}\tan(z_2) = \frac{\cos(\bar{z}_1 + z_2)}{\cos(\bar{z}_1)\cos(z_2)}$ with $z_2 - z_1 = b - 2 i y$ and $\bar{z}_1 + z_2 = -2 i y$, the denominators $|\cos z_1 \cos z_2|$ cancel identically and give
 \begin{gather*}
 r = \frac{|\sin(b - 2iy)|}{\cosh(2y)} = \frac{\sqrt{\sinh^2(2y) + \sin^2 b}}{\cosh(2y)},
 \qquad
 \sqrt{1 - r^2} = \frac{\cos b}{\cosh(2y)}, \\
-\mu = \frac{t}{r} = \frac{\sqrt{c_0^2 - b^2}}{\sqrt{b^2 + 4 y^2}}.
+\mu = \frac{s_{\mathrm{off}}}{\sqrt{b^2 + 4 y^2}} < \frac{\sqrt{c_0^2 - b^2}}{\sqrt{b^2 + 4 y^2}} =: \mu_{\max}.
 \end{gather*}
-Noting $1 + \mu^2 = \frac{c_0^2 + 4y^2}{b^2 + 4y^2}$, Proposition~\ref{prop:2x2-exact}(a) gives the exact two-parameter strip function
+Noting $1 + \mu_{\max}^2 = \frac{c_0^2 + 4y^2}{b^2 + 4y^2}$, Proposition~\ref{prop:2x2-exact}(a)-(b) gives $\|f(A)\| \le \psi_{S_0}(\widetilde{A}) \le \Psi_{S_0}(b, y)$, where
 \begin{equation}
 \label{eq:strip-2d}
 \Psi_{S_0}(b, y) := \frac{\sqrt{\sinh^2(2y) + \sin^2 b}}{\cosh(2y) + \cos b} \cdot \frac{\sqrt{c_0^2 - b^2} + \sqrt{c_0^2 + 4 y^2}}{\sqrt{b^2 + 4 y^2}},
 \qquad c_0 = \frac{\pi}{2}.
 \end{equation}
-At $b = 0$, the eigenvalues are $\pm i y$, realized by the real matrix $A_{\R} = \begin{psmallmatrix} 0 & \beta + \pi/4 \\ \pi/4 - \beta & 0 \end{psmallmatrix} \in \R^{2 \times 2}$ with $\beta = \sqrt{y^2 + (\pi/4)^2}$ (whose real part has eigenvalues $\pm\frac{\pi}{4}$), and \eqref{eq:strip-2d} reduces to
+At $b = 0$, the eigenvalues are $\pm i y$, realized (up to $\varepsilon \to 0^+$ contraction) by the real matrix $A_{\R} = \begin{psmallmatrix} 0 & \beta + \pi/4 \\ \pi/4 - \beta & 0 \end{psmallmatrix} \in \R^{2 \times 2}$ with $\beta = \sqrt{y^2 + (\pi/4)^2}$ (whose real part has eigenvalues $\pm\frac{\pi}{4}$), and \eqref{eq:strip-2d} reduces to
 \[
 \Psi_{S_0}(0, y)
 = \frac{\sinh(2y)}{2y(\cosh(2y) + 1)}\left(\frac{\pi}{2} + \sqrt{\left(\frac{\pi}{2}\right)^2 + 4y^2}\right)
@@ -679,69 +692,68 @@ At $b = 0$, the eigenvalues are $\pm i y$, realized by the real matrix $A_{\R} =
 \]
 
 \medskip\noindent\emph{Step 2: Analytic proof of global optimality of $b = 0$.}
-We prove that $\frac{\partial}{\partial b}\ln \Psi_{S_0}(b, y) < 0$ for every $b \in (0, c_0)$ and every $y > 0$, whence $\Psi_{S_0}(b, y) \le \Psi_{S_0}(0, y) = F_0(y)$ globally (and by continuity also at $y = 0$, where $\Psi_{S_0}(0, 0^+) = \frac{\pi}{2} < F_0(y_*)$). Setting $t := 2y > 0$, direct differentiation of $\ln\Psi_{S_0}(b, y)$ gives
-\[
+We prove that $\frac{\partial}{\partial b}\ln \Psi_{S_0}(b, y) < 0$ for every $b \in (0, c_0)$ and every $y > 0$, whence $\Psi_{S_0}(b, y) \le \Psi_{S_0}(0, y) = F_0(y)$ globally (and by continuity also at $y = 0$, where $\Psi_{S_0}(0, 0^+) = \frac{\pi}{2} < F_0(y_*)$). Setting $\tau := 2y > 0$, direct differentiation of $\ln\Psi_{S_0}(b, y)$ gives
+\begin{align*}
 \frac{\partial}{\partial b}\ln\Psi_{S_0}(b, y)
-= \left(\frac{\sin b\cos b}{\sinh^2 t + \sin^2 b} + \frac{\sin b}{\cosh t + \cos b}\right)
-- \frac{b}{b^2 + t^2}
-- \frac{b}{\sqrt{c_0^2 - b^2}\bigl(\sqrt{c_0^2 - b^2} + \sqrt{c_0^2 + t^2}\bigr)}.
-\]
-Using $\sinh^2 t + \sin^2 b = \cosh^2 t - \cos^2 b = (\cosh t + \cos b)(\cosh t - \cos b)$, the first parenthetical term simplifies identically:
+&= \left(\frac{\sin b\cos b}{\sinh^2\tau + \sin^2 b} + \frac{\sin b}{\cosh\tau + \cos b}\right) - \frac{b}{b^2 + \tau^2} \\
+&\quad - \frac{b}{\sqrt{c_0^2 - b^2}\bigl(\sqrt{c_0^2 - b^2} + \sqrt{c_0^2 + \tau^2}\bigr)}.
+\end{align*}
+Using $\sinh^2\tau + \sin^2 b = \cosh^2\tau - \cos^2 b = (\cosh\tau + \cos b)(\cosh\tau - \cos b)$, the first parenthetical term simplifies identically:
 \[
-\frac{\sin b\cos b}{\sinh^2 t + \sin^2 b} + \frac{\sin b}{\cosh t + \cos b}
-= \frac{\sin b\bigl(\cos b + (\cosh t - \cos b)\bigr)}{\sinh^2 t + \sin^2 b}
-= \frac{\sin b\cosh t}{\sinh^2 t + \sin^2 b}.
+\frac{\sin b\cos b}{\sinh^2\tau + \sin^2 b} + \frac{\sin b}{\cosh\tau + \cos b}
+= \frac{\sin b\bigl(\cos b + (\cosh\tau - \cos b)\bigr)}{\sinh^2\tau + \sin^2 b}
+= \frac{\sin b\cosh\tau}{\sinh^2\tau + \sin^2 b}.
 \]
-Thus it suffices to prove, for all $b \in (0, c_0)$ and all $t > 0$,
+Thus it suffices to prove, for all $b \in (0, c_0)$ and all $\tau > 0$,
 \begin{equation}
 \label{eq:strip-b-ineq}
-L(b, t) := \frac{\sin b\cosh t}{\sinh^2 t + \sin^2 b} - \frac{b}{b^2 + t^2}
-< \frac{b}{\sqrt{c_0^2 - b^2}\bigl(\sqrt{c_0^2 - b^2} + \sqrt{c_0^2 + t^2}\bigr)} =: R(b, t).
+L(b, \tau) := \frac{\sin b\cosh\tau}{\sinh^2\tau + \sin^2 b} - \frac{b}{b^2 + \tau^2}
+< \frac{b}{\sqrt{c_0^2 - b^2}\bigl(\sqrt{c_0^2 - b^2} + \sqrt{c_0^2 + \tau^2}\bigr)} =: R(b, \tau).
 \end{equation}
 
-\emph{Subcase A: $t \ge \frac{33}{10}$.}
-At $t_0 = \frac{33}{10}$, $\frac{\sinh^2 t_0}{\cosh t_0} = \cosh t_0 - \operatorname{sech} t_0 > 13.49 > \frac{\pi^2}{4} + t_0^2 = c_0^2 + t_0^2$ (checked explicitly by exact rational arithmetic in Certificate~5a, and verifiable by hand from $e^{3.3} > 27.1$). Moreover, for all $t \ge \frac{33}{10}$, since $\sinh t > t + \frac{t^3}{6} > 2t$ (as $t^2 > 6$), we have
+\emph{Subcase A: $\tau \ge \frac{33}{10}$.}
+At $\tau_0 = \frac{33}{10}$, $\frac{\sinh^2\tau_0}{\cosh\tau_0} = \cosh\tau_0 - \operatorname{sech}\tau_0 > 13.49 > \frac{\pi^2}{4} + \tau_0^2 = c_0^2 + \tau_0^2$ (checked explicitly by exact rational arithmetic in Certificate~5a, and verifiable by hand from $e^{3.3} > 27.1$). Moreover, for all $\tau \ge \frac{33}{10}$, since $\sinh\tau > \tau + \frac{\tau^3}{6} > 2\tau$ (as $\tau^2 > 6$), we have
 \[
-\frac{d}{dt}\bigl(\cosh t - \operatorname{sech} t - t^2\bigr)
-= \sinh t\,(1 + \operatorname{sech}^2 t) - 2t > 0,
+\frac{d}{d\tau}\bigl(\cosh\tau - \operatorname{sech}\tau - \tau^2\bigr)
+= \sinh\tau\,(1 + \operatorname{sech}^2\tau) - 2\tau > 0,
 \]
-so $\frac{\sinh^2 t}{\cosh t} > c_0^2 + t^2 > b^2 + t^2$ for every $t \ge \frac{33}{10}$. Since $\sin b < b$ and $\sinh^2 t + \sin^2 b > \sinh^2 t$, we obtain $L(b, t) < \frac{b\cosh t}{\sinh^2 t} - \frac{b}{b^2 + t^2} < 0 < R(b, t)$.
+so $\frac{\sinh^2\tau}{\cosh\tau} > c_0^2 + \tau^2 > b^2 + \tau^2$ for every $\tau \ge \frac{33}{10}$. Since $\sin b < b$ and $\sinh^2\tau + \sin^2 b > \sinh^2\tau$, we obtain $L(b, \tau) < \frac{b\cosh\tau}{\sinh^2\tau} - \frac{b}{b^2 + \tau^2} < 0 < R(b, \tau)$.
 
-\emph{Subcase B: $t \in (0, \frac{33}{10}]$.}
-Notice that for $z = b + i t$, $\frac{\sin b\cosh t}{\sinh^2 t + \sin^2 b} = \re\bigl(\frac{1}{\sin z}\bigr)$ and $\frac{b}{b^2 + t^2} = \re\bigl(\frac{1}{z}\bigr)$. Evaluating the classical Mittag-Leffler partial-fraction expansion
+\emph{Subcase B: $\tau \in (0, \frac{33}{10}]$.}
+Notice that for $z = b + i\tau$, $\frac{\sin b\cosh\tau}{\sinh^2\tau + \sin^2 b} = \re\bigl(\frac{1}{\sin z}\bigr)$ and $\frac{b}{b^2 + \tau^2} = \re\bigl(\frac{1}{z}\bigr)$. Evaluating the classical Mittag-Leffler partial-fraction expansion
 \[
 \frac{1}{\sin z} - \frac{1}{z} = \sum_{n=1}^{\infty} (-1)^{n-1} \frac{2z}{n^2\pi^2 - z^2}
 \]
-at $z = b + i t$ and taking real parts yields
+at $z = b + i\tau$ and taking real parts yields
 \[
-L(b, t) = \sum_{n=1}^{\infty} (-1)^{n-1} u_n(b, t),
+L(b, \tau) = \sum_{n=1}^{\infty} (-1)^{n-1} u_n(b, \tau),
 \qquad
-u_n(b, t) := \frac{2 b\bigl(n^2\pi^2 - b^2 - t^2\bigr)}{\bigl(n^2\pi^2 - b^2 + t^2\bigr)^2 + 4 b^2 t^2}.
+u_n(b, \tau) := \frac{2 b\bigl(n^2\pi^2 - b^2 - \tau^2\bigr)}{\bigl(n^2\pi^2 - b^2 + \tau^2\bigr)^2 + 4 b^2 \tau^2}.
 \]
-For every $n \ge 2$ and $(b, t) \in (0, c_0) \times (0, \frac{33}{10}]$, set $X := n^2\pi^2 - b^2 + t^2$. Since $n \ge 2$ and $b^2 < \frac{\pi^2}{4}$, we have $X > \frac{15}{4}\pi^2 + t^2 > 37 + t^2 > 2 t^2$, so $u_n(b, t) = 2b\,\frac{X - 2t^2}{X^2 + 4 b^2 t^2} > 0$. Differentiating with respect to $X$ gives
+For every $n \ge 2$ and $(b, \tau) \in (0, c_0) \times (0, \frac{33}{10}]$, set $X := n^2\pi^2 - b^2 + \tau^2$. Since $n \ge 2$ and $b^2 < \frac{\pi^2}{4}$, we have $X > \frac{15}{4}\pi^2 + \tau^2 > 37 + \tau^2 > 2\tau^2$, so $u_n(b, \tau) = 2b\,\frac{X - 2\tau^2}{X^2 + 4 b^2 \tau^2} > 0$. Differentiating with respect to $X$ gives
 \[
-\frac{d}{dX}\!\left(\frac{X - 2 t^2}{X^2 + 4 b^2 t^2}\right)
-= \frac{-X(X - 4 t^2) + 4 b^2 t^2}{(X^2 + 4 b^2 t^2)^2}.
+\frac{d}{dX}\!\left(\frac{X - 2\tau^2}{X^2 + 4 b^2 \tau^2}\right)
+= \frac{-X(X - 4\tau^2) + 4 b^2 \tau^2}{(X^2 + 4 b^2 \tau^2)^2}.
 \]
-Since $X > X_0(t) := \frac{15}{4}\pi^2 + t^2$, and the quadratic $q(s) := (\frac{15}{4}\pi^2 + s)(\frac{15}{4}\pi^2 - 3s) - \pi^2 s$ is strictly decreasing for $s = t^2 \ge 0$ (its derivative is $-2\cdot\frac{15}{4}\pi^2 - 6s - \pi^2 < 0$), we obtain at $s = t^2 \le t_0^2 = \frac{1089}{100}$:
+Since $X > \frac{15}{4}\pi^2 + \tau^2$, and the quadratic $q(w) := (\frac{15}{4}\pi^2 + w)(\frac{15}{4}\pi^2 - 3w) - \pi^2 w$ is strictly decreasing for $w = \tau^2 \ge 0$ (its derivative is $-2\cdot\frac{15}{4}\pi^2 - 6w - \pi^2 < 0$), we obtain at $w = \tau^2 \le \tau_0^2 = \frac{1089}{100}$:
 \[
-X(X - 4 t^2) - 4 b^2 t^2 > q(t_0^2) > (37 + 10.89)(37 - 32.67) - 9.87 \cdot 10.89 > 207 - 108 > 0
+X(X - 4\tau^2) - 4 b^2 \tau^2 > q(\tau_0^2) > (37 + 10.89)(37 - 32.67) - 9.87 \cdot 10.89 > 207 - 108 > 0
 \]
-(also checked in Certificate~5a). Hence $u_2(b, t) > u_3(b, t) > \dots > 0$, so by the alternating series criterion $\sum_{n=2}^\infty (-1)^{n-1} u_n(b, t) < 0$, which proves $L(b, t) < u_1(b, t)$.
+(also checked in Certificate~5a). Hence $u_2(b, \tau) > u_3(b, \tau) > \dots > 0$, so by the alternating series criterion $\sum_{n=2}^\infty (-1)^{n-1} u_n(b, \tau) < 0$, which proves $L(b, \tau) < u_1(b, \tau)$.
 
-Finally, we verify $u_1(b, t) \le R(b, t)$ using $\pi^2 = 4 c_0^2$. If $4 c_0^2 - b^2 - t^2 \le 0$, then $u_1(b, t) \le 0 < R(b, t)$ trivially. Otherwise, set $A := 4 c_0^2 - b^2 > t^2 > 0$. By AM-GM,
+Finally, we verify $u_1(b, \tau) \le R(b, \tau)$ using $\pi^2 = 4 c_0^2$. If $4 c_0^2 - b^2 - \tau^2 \le 0$, then $u_1(b, \tau) \le 0 < R(b, \tau)$ trivially. Otherwise, set $K := 4 c_0^2 - b^2 > \tau^2 > 0$. By AM-GM,
+\begin{align*}
+(c_0^2 - b^2) + \sqrt{(c_0^2 - b^2)(c_0^2 + \tau^2)}
+&\le (c_0^2 - b^2) + \frac{(c_0^2 - b^2) + (c_0^2 + \tau^2)}{2} \\
+&= \frac{4 c_0^2 - 3 b^2 + \tau^2}{2}
+= \frac{K - 2 b^2 + \tau^2}{2}.
+\end{align*}
+Consequently, $R(b, \tau) \ge \frac{2 b}{K - 2 b^2 + \tau^2}$. By the exact polynomial identity (verified in Lean~4.36.0 as \texttt{strip\_amgm\_comparison})
 \[
-(c_0^2 - b^2) + \sqrt{(c_0^2 - b^2)(c_0^2 + t^2)}
-\le (c_0^2 - b^2) + \frac{(c_0^2 - b^2) + (c_0^2 + t^2)}{2}
-= \frac{4 c_0^2 - 3 b^2 + t^2}{2}
-= \frac{A - 2 b^2 + t^2}{2}.
+\bigl((K + \tau^2)^2 + 4 b^2 \tau^2\bigr) - (K - \tau^2)(K - 2 b^2 + \tau^2)
+= 2\bigl(b^2 K + K \tau^2 + \tau^4 + b^2 \tau^2\bigr) > 0,
 \]
-Consequently, $R(b, t) \ge \frac{2 b}{A - 2 b^2 + t^2}$. By the exact polynomial identity (verified in Lean~4.36.0 as \texttt{strip\_amgm\_comparison})
-\[
-\bigl((A + t^2)^2 + 4 b^2 t^2\bigr) - (A - t^2)(A - 2 b^2 + t^2)
-= 2\bigl(b^2 A + A t^2 + t^4 + b^2 t^2\bigr) > 0,
-\]
-we have $u_1(b, t) = \frac{2 b(A - t^2)}{(A + t^2)^2 + 4 b^2 t^2} < \frac{2 b}{A - 2 b^2 + t^2} \le R(b, t)$. This establishes \eqref{eq:strip-b-ineq} for all $b \in (0, c_0)$ and $y > 0$, proving $C(S_0, 2) = C_{\R}(S_0, 2) = \sup_{y > 0} F_0(y)$ completely from first principles.
+we have $u_1(b, \tau) = \frac{2 b(K - \tau^2)}{(K + \tau^2)^2 + 4 b^2 \tau^2} < \frac{2 b}{K - 2 b^2 + \tau^2} \le R(b, \tau)$. This establishes \eqref{eq:strip-b-ineq} for all $b \in (0, c_0)$ and $y > 0$, proving $C(S_0, 2) = C_{\R}(S_0, 2) = \sup_{y > 0} F_0(y)$ completely from first principles.
 
 \medskip\noindent\emph{Step 3: Uniqueness and 10-digit enclosure of the maximizer $y_*$.}
 Set $c := \frac{\pi}{4}$ and $u := c / y$. Differentiating $\ln F_0(y) = \ln\tanh(y) + \ln(u + \sqrt{1 + u^2})$ gives
@@ -774,7 +786,7 @@ For the reverse inequality $\limsup_{\rho \to 1^-} C_{\R}(\Omega_\rho, 2) \le C(
 \end{enumerate}
 Hence $\limsup_{\rho \to 1^-} C_{\R}(\Omega_\rho, 2) \le C(S_0, 2)$, proving $\lim_{\rho \to 1^-} C_{\R}(\Omega_\rho, 2) = C(S_0, 2)$.
 
-On the complex side, shifting $\Omega_\rho$ vertically by $-i H_\rho$ yields the limiting cap domain $U_{\mathrm{cap}} := \{ x + i y : |x| < \frac{\pi}{4},\; \cos(2x) > e^{2y} \}$ with elementary conformal map $\varphi_{\mathrm{cap}}(\zeta) = 1 - 2 e^{-2 i \zeta}$ onto $\D$. Letting $\rho \to 1^-$ ($\alpha_\rho \to 0^+$) in the exact formula of Step~4.1 for $A_\rho$ ($\eta = \frac{7}{10}$, $R_0 = \frac{627}{1000}$) gives
+On the complex side, letting $\rho \to 1^-$ ($\alpha_\rho \to 0^+$) in the exact formula of Step~4.1 for $A_\rho$ ($\eta = \frac{7}{10}$, $R_0 = \frac{627}{1000}$) gives
 \[
 \liminf_{\rho \to 1^-} C(\Omega_\rho, 2) \ge \lim_{\rho \to 1^-} \psi_{\Omega_\rho}(A_\rho) = \frac{2 R_0}{1 - e^{-2\eta}} = \frac{1254}{1000(1 - e^{-7/5})} = 1.6644477656\dots > \frac{1664}{1000},
 \]
@@ -790,9 +802,9 @@ Fix $L > 0$ and note that $R_L = (-1, 1) \times (-L - 1, L + 1)$ lies inside the
 f_L(z) := \frac{h_L(z) - i\sinh(\pi/2)}{h_L(z) + i\sinh(\pi/2)}
 = \frac{\sin\!\left(\frac{\pi}{2}(z - i(L+1))\right) + i\sinh(\pi/2)}{\sin\!\left(\frac{\pi}{2}(z - i(L+1))\right) - i\sinh(\pi/2)}.
 \]
-For any $z = x + i y \in H_L$, writing $s := L + 1 - y > 0$ gives $\im h_L(z) = \cos(\frac{\pi x}{2})\sinh(\frac{\pi s}{2}) > 0$. Because $h_L(H_L)$ lies in the open upper half-plane and $\sinh(\pi/2) > 0$, we have $|f_L(z)| < 1$ on $R_L \subset H_L$, so $\|f_L\|_{H^\infty(R_L)} \le 1$.
+For any $z = x + i y \in H_L$, writing $\delta_y := L + 1 - y > 0$ gives $\im h_L(z) = \cos(\frac{\pi x}{2})\sinh(\frac{\pi\delta_y}{2}) > 0$. Because $h_L(H_L)$ lies in the open upper half-plane and $\sinh(\pi/2) > 0$, we have $|f_L(z)| < 1$ on $R_L \subset H_L$, so $\|f_L\|_{H^\infty(R_L)} \le 1$.
 
-At $z_0 = i L$ ($x = 0$, $s = 1$), $h_L(i L) = i\sinh(\pi/2)$ and $h_L'(i L) = -\frac{\pi}{2}\cosh(\pi/2)$, whence $f_L(i L) = 0$ and $f_L'(i L) = \frac{h_L'(i L)}{2 i \sinh(\pi/2)} = \frac{i\pi}{4\tanh(\pi/2)}$. For every $\delta \in (0, 1)$, the nilpotent matrix $A_{L,\delta} := \begin{psmallmatrix} i L & 2(1 - \delta) \\ 0 & i L \end{psmallmatrix}$ has $W(A_{L,\delta}) = \overline{D(i L, 1 - \delta)} \subset R_L$ and $\|f_L(A_{L,\delta})\| = (1 - \delta)\frac{\pi}{2\tanh(\pi/2)}$. Letting $\delta \to 0^+$ and applying Proposition~\ref{prop:2x2-exact}(c) proves \eqref{eq:rect-lb}.
+At $z_0 = i L$ ($x = 0$, $\delta_y = 1$), $h_L(i L) = i\sinh(\pi/2)$ and $h_L'(i L) = -\frac{\pi}{2}\cosh(\pi/2)$, whence $f_L(i L) = 0$ and $f_L'(i L) = \frac{h_L'(i L)}{2 i \sinh(\pi/2)} = \frac{i\pi}{4\tanh(\pi/2)}$. For every $\delta \in (0, 1)$, the nilpotent matrix $A_{L,\delta} := \begin{psmallmatrix} i L & 2(1 - \delta) \\ 0 & i L \end{psmallmatrix}$ has $W(A_{L,\delta}) = \overline{D(i L, 1 - \delta)} \subset R_L$ and $\|f_L(A_{L,\delta})\| = (1 - \delta)\frac{\pi}{2\tanh(\pi/2)}$. Letting $\delta \to 0^+$ and applying Proposition~\ref{prop:2x2-exact}(c) proves \eqref{eq:rect-lb}.
 
 \medskip\noindent\emph{Step 2: Exact limit \eqref{eq:rect-lim} via Schwarz reflection and Poincar\'e metric distortion.}
 By scale invariance of $C_{\R}(\cdot, 2)$, replace $R_L$ by the rescaled rectangle
@@ -804,36 +816,36 @@ For any fixed $A \in \R^{2 \times 2}$ with $W(A) \subset S_0$, we have $W(A) \su
 
 For the reverse inequality, let $A \in \R^{2 \times 2}$ satisfy $W(A) \subset \widetilde{R}_L \subset S_0$. Then $s_{\mathrm{off}} \le \frac{\pi}{2}$. If $A$ has conjugate eigenvalues $x \pm i y$ with $y \ge \frac{5}{2}$, then $\mu = s_{\mathrm{off}}/(2y) \le \frac{\pi}{10}$, so \eqref{eq:poincare-form} gives $\psi_{\widetilde{R}_L}(A) \le \frac{\pi}{10} + \sqrt{1 + (\pi/10)^2} < \frac{1364}{1000} < C(S_0, 2)$.
 
-Suppose now that both eigenvalues $z_1, z_2$ of $A$ lie in $K := (-\frac{\pi}{4}, \frac{\pi}{4}) \times [-\frac{5}{2}, \frac{5}{2}]$. Consider the conformal map $g_L := \varphi_{\widetilde{R}_L} \circ \arctan$ from $U_L := \tan(\widetilde{R}_L) \subset \D$ onto $\D$, normalized by $g_L(0) = 0$ and $g_L'(0) > 0$. Let us first establish the containment of $U_L$: on the top boundary segment $\{x + i Y_L : |x| \le \frac{\pi}{4}\}$ of $\widetilde{R}_L$,
+Suppose now that both eigenvalues $z_1, z_2$ of $A$ lie in $K_0 := (-\frac{\pi}{4}, \frac{\pi}{4}) \times [-\frac{5}{2}, \frac{5}{2}]$. Consider the conformal map $g_L := \varphi_{\widetilde{R}_L} \circ \arctan$ from $U_L := \tan(\widetilde{R}_L) \subset \D$ onto $\D$, normalized by $g_L(0) = 0$ and $g_L'(0) > 0$. Because $\tan \colon S_0 \to \D$ is a biholomorphism, $\D \setminus U_L = \tan\bigl(\{ z = x + i y \in S_0 : |y| \ge Y_L \}\bigr)$. For every $z = x + i y \in S_0$ with $|y| \ge Y_L$, since $\cos(2x) \in (0, 1]$, we have
 \[
-\im\tan(x + i Y_L) = \frac{\sinh(2 Y_L)}{\cos(2x) + \cosh(2 Y_L)} \ge \frac{\sinh(2 Y_L)}{1 + \cosh(2 Y_L)} = \tanh(Y_L),
+|\im\tan(x + i y)| = \frac{\sinh(2|y|)}{\cos(2x) + \cosh(2|y|)} \ge \frac{\sinh(2|y|)}{1 + \cosh(2|y|)} = \tanh(|y|) \ge \tanh(Y_L).
 \]
-and symmetrically $\im\tan(x - i Y_L) \le -\tanh(Y_L)$ on the bottom segment. Hence
+Therefore $\D \setminus U_L \subset \{ w \in \D : |\im w| \ge \tanh(Y_L) \}$, which directly proves the slab inclusion
 \begin{equation}
 \label{eq:UL-slab}
 \bigl\{ w \in \D : |\im w| < \tanh(Y_L) \bigr\} \subset U_L.
 \end{equation}
-On $\overline{K}$, since $\cos(2x) \ge 0$ for $|x| \le \frac{\pi}{4}$, we have $|\im\tan(x + i y)| = \frac{|\sinh(2y)|}{\cos(2x) + \cosh(2y)} \le |\tanh(2y)| \le \tanh(5) < 1$. Choose angles $0 < \theta_1 < \theta_3 < \theta_2 < \frac{\pi}{2}$ such that $\tan(\theta_1/2) > \tanh(5)$, and let $E' \subset \overline{\D} \setminus \{\pm i\}$ be the compact hyperbolically convex lens bounded by the two hyperbolic geodesics of $\D$ joining $\pm e^{\pm i\theta_1}$. The upper geodesic intersects the imaginary axis at its lowest point $i\tan(\theta_1/2)$ and attains its maximum imaginary part $\sin\theta_1$ on $\partial\D$; therefore
+On $\overline{K_0}$, since $\cos(2x) \ge 0$ for $|x| \le \frac{\pi}{4}$, we have $|\im\tan(x + i y)| = \frac{|\sinh(2y)|}{\cos(2x) + \cosh(2y)} \le |\tanh(2y)| \le \tanh(5) < 1$. Choose angles $0 < \theta_1 < \theta_3 < \theta_2 < \frac{\pi}{2}$ such that $\tan(\theta_1/2) > \tanh(5)$, and let $E' \subset \overline{\D} \setminus \{\pm i\}$ be the compact hyperbolically convex lens bounded by the two hyperbolic geodesics of $\D$ joining $\pm e^{\pm i\theta_1}$. The upper geodesic intersects the imaginary axis at its lowest point $i\tan(\theta_1/2)$ and attains its maximum imaginary part $\sin\theta_1$ on $\partial\D$; therefore
 \[
-E := \tan(\overline{K}) \subset \bigl\{ w \in \overline{\D} : |\im w| \le \tanh(5) \bigr\} \subset E',
+E := \tan(\overline{K_0}) \subset \bigl\{ w \in \overline{\D} : |\im w| \le \tanh(5) \bigr\} \subset E',
 \qquad \sup_{w \in E'} |\im w| = \sin\theta_1 < \sin\theta_2.
 \]
-Choose $L_1 > 0$ so that $\tanh(Y_{L_1}) > \sin\theta_2$. Then for every $L \ge L_1$, \eqref{eq:UL-slab} implies both $E' \cap \D \subset U_L$ and that the circular sectors $W_+ := \{ r e^{i\theta} : \frac{1}{2} < r < 1,\; |\theta| < \theta_2 \}$ and $W_- := -W_+$ lie inside $U_L$, with their boundary arcs $\Gamma_\pm := \{ \pm e^{i\theta} : |\theta| < \theta_2 \} \subset \partial U_L \cap \partial\D$.
+Choose $L_1 > 0$ so that $\tanh(Y_{L_1}) > \sin\theta_2$. Then for every $L \ge L_1$, \eqref{eq:UL-slab} implies both $E' \cap \D \subset U_L$ and that the circular sectors $V_+ := \{ r e^{i\theta} : \frac{1}{2} < r < 1,\; |\theta| < \theta_2 \}$ and $V_- := -V_+$ lie inside $U_L$, with their boundary arcs $\Gamma_\pm := \{ \pm e^{i\theta} : |\theta| < \theta_2 \} \subset \partial U_L \cap \partial\D$.
 
-Since $U_L \uparrow \D$ as $L \to \infty$, Carath\'eodory's kernel theorem gives $g_L \to \operatorname{id}$ uniformly on compact subsets of $\D$. In particular, there exists $L_2 \ge L_1$ such that $|g_L(w)| \ge \frac{1}{4}$ for all $|w| = \frac{1}{2}$ and all $L \ge L_2$. Because $g_L$ is nonzero on $U_L \setminus \frac{1}{2}\overline{\D}$ and satisfies $|g_L| \to 1$ along $\partial U_L$, the minimum modulus principle on $U_L \setminus \frac{1}{2}\overline{\D}$ implies $|g_L(w)| \ge \frac{1}{4}$ everywhere on $U_L \setminus \frac{1}{2}\overline{\D}$. By Schwarz reflection across $\Gamma_\pm$, each $g_L$ ($L \ge L_2$) extends holomorphically to the fixed open domain
+Since $U_L \uparrow \D$ as $L \to \infty$, Carath\'eodory's kernel theorem~\cite[Chapter~1]{Pommerenke1992} gives $g_L \to \operatorname{id}$ uniformly on compact subsets of $\D$. In particular, there exists $L_2 \ge L_1$ such that $|g_L(w)| \ge \frac{1}{4}$ for all $|w| = \frac{1}{2}$ and all $L \ge L_2$. Because $g_L$ is nonzero on $U_L \setminus \frac{1}{2}\overline{\D}$ and satisfies $|g_L| \to 1$ along $\partial U_L$, the minimum modulus principle on $U_L \setminus \frac{1}{2}\overline{\D}$ implies $|g_L(w)| \ge \frac{1}{4}$ everywhere on $U_L \setminus \frac{1}{2}\overline{\D}$. By the Schwarz reflection principle for conformal maps~\cite[Chapter~2]{Pommerenke1992} across $\Gamma_\pm$, each $g_L$ ($L \ge L_2$) extends holomorphically to the fixed open domain
 \[
-V := \D \cup \Gamma_+ \cup \Gamma_- \cup W_+^* \cup W_-^* \supset E',
-\qquad W_\pm^* := \{ 1/\bar{w} : w \in W_\pm \},
+V := \D \cup \Gamma_+ \cup \Gamma_- \cup V_+^* \cup V_-^* \supset E',
+\qquad V_\pm^* := \{ 1/\bar{w} : w \in V_\pm \},
 \]
-via $g_L(w) = 1 / \overline{g_L(1/\bar{w})}$ on $W_\pm^*$, and satisfies the uniform bound $|g_L(w)| \le 4$ on $V$. By Montel's theorem and uniqueness of the limit $\operatorname{id}$ on $\D$, $g_L \to \operatorname{id}$ uniformly with all derivatives on every compact subset of $V$ (in particular on $E'$).
+via $g_L(w) = 1 / \overline{g_L(1/\bar{w})}$ on $V_\pm^*$, and satisfies the uniform bound $|g_L(w)| \le 4$ on $V$. By Montel's theorem and uniqueness of the limit $\operatorname{id}$ on $\D$, $g_L \to \operatorname{id}$ uniformly with all derivatives on every compact subset of $V$ (in particular on $E'$).
 
 We now split $E' \cap \D$ into two subsets using the intermediate angle $\theta_3 \in (\theta_1, \theta_2)$:
 \begin{itemize}[leftmargin=2em]
-\item \emph{Sectorial collar} $S_{\mathrm{arc}} := \{ r e^{i\theta} \in E' \cap \D : r \ge \frac{1}{2},\; |\theta| \le \theta_3 \text{ or } |\pi - \theta| \le \theta_3 \}$. For every $w = r\zeta \in S_{\mathrm{arc}}$, the radial projection $\zeta = w/|w|$ lies in the compact subarc $\{ \pm e^{i\theta} : |\theta| \le \theta_3 \} \subset \Gamma_+ \cup \Gamma_- \subset V \cap \partial\D$, where $|g_L(\zeta)| = 1$ holds identically. Setting $h_L(\rho) := 1 - |g_L(\rho\zeta)|^2$ (so $h_L(1) = 0$), Taylor's theorem gives
+\item \emph{Sectorial collar} $S_{\mathrm{arc}} := \{ r e^{i\theta} \in E' \cap \D : r \ge \frac{1}{2},\; |\theta| \le \theta_3 \text{ or } |\pi - \theta| \le \theta_3 \}$. For every $w = r\zeta \in S_{\mathrm{arc}}$, the radial projection $\zeta = w/|w|$ lies in the compact subarc $\Gamma^{\theta_3} := \{ \pm e^{i\theta} : |\theta| \le \theta_3 \} \subset \Gamma_+ \cup \Gamma_- \subset V \cap \partial\D$, where $|g_L(\zeta)| = 1$ holds identically. Setting $\eta_L(\zeta, \xi) := 1 - |g_L(\xi\zeta)|^2$ (so $\eta_L(\zeta, 1) = 0$), Taylor's theorem gives
 \[
-\frac{1 - |g_L(w)|^2}{1 - |w|^2} = \frac{1}{1 + r} \int_0^1 \bigl(-h_L'(r + s(1 - r))\bigr)\, ds \longrightarrow 1
+\frac{1 - |g_L(w)|^2}{1 - |w|^2} = \frac{1}{1 + r} \int_0^1 \bigl(-\partial_\xi\eta_L\bigl(\zeta, r + \vartheta(1 - r)\bigr)\bigr)\, d\vartheta \longrightarrow 1
 \]
-uniformly on $S_{\mathrm{arc}}$ as $L \to \infty$, because $g_L \to \operatorname{id}$ in $C^1$ on the compact set $\{ \rho\zeta : \frac{1}{2} \le \rho \le 1,\; \zeta \in \Gamma_+^{\theta_3} \cup \Gamma_-^{\theta_3} \} \subset V$.
+uniformly on $S_{\mathrm{arc}}$ as $L \to \infty$, because $g_L \to \operatorname{id}$ in $C^1$ on the compact set $\{ \xi\zeta : \frac{1}{2} \le \xi \le 1,\; \zeta \in \Gamma^{\theta_3} \} \subset V$.
 \item \emph{Interior remainder} $K_{\mathrm{int}} := (E' \cap \D) \setminus S_{\mathrm{arc}}$. Because $E' \cap \partial\D = \{ \pm e^{i\theta} : |\theta| \le \theta_1 \}$ lies strictly inside the open angular sector $\{ |\theta| < \theta_3 \text{ or } |\pi - \theta| < \theta_3 \}$, the closure $\overline{K_{\mathrm{int}}}$ is a compact subset of the open disk $\D$ (so $\sup_{w \in K_{\mathrm{int}}} |w| < 1$). Uniform convergence $g_L \to \operatorname{id}$ and $g_L' \to 1$ on $\overline{K_{\mathrm{int}}} \subset \D$ therefore implies $\frac{|g_L'(w)|(1 - |w|^2)}{1 - |g_L(w)|^2} \to 1$ uniformly on $K_{\mathrm{int}}$.
 \end{itemize}
 Combining $S_{\mathrm{arc}}$ and $K_{\mathrm{int}}$ gives
@@ -843,7 +855,7 @@ Combining $S_{\mathrm{arc}}$ and $K_{\mathrm{int}}$ gives
 \le 1 + \epsilon_L,
 \qquad \lim_{L \to \infty} \epsilon_L = 0.
 \]
-For any $w_1, w_2 \in E \cap \D$, the $\D$-geodesic $\gamma$ joining $w_1$ and $w_2$ remains in the hyperbolically convex lens $E' \cap \D$, so integrating along $\gamma$ gives $d_{\widetilde{R}_L}(z_1, z_2) = d_{U_L}(w_1, w_2) \le (1 + \epsilon_L)\, d_{S_0}(z_1, z_2)$ (and $\lambda_{\widetilde{R}_L}(z_0) \le (1 + \epsilon_L)\lambda_{S_0}(z_0)$ when $z_1 = z_2 = z_0$). By concavity of $\tanh$ on $[0, \infty)$ with $\tanh(0) = 0$, $\tanh((1 + \epsilon_L) u) \le (1 + \epsilon_L)\tanh(u)$ for all $u \ge 0$, so \eqref{eq:poincare-form} gives $\psi_{\widetilde{R}_L}(A) \le (1 + \epsilon_L)\psi_{S_0}(A) \le (1 + \epsilon_L) C(S_0, 2)$ uniformly over all $A \in \R^{2 \times 2}$ with $W(A) \subset \widetilde{R}_L$ and eigenvalues in $K$. Hence $\limsup_{L \to \infty} C_{\R}(\widetilde{R}_L, 2) \le C(S_0, 2)$, proving \eqref{eq:rect-lim}.
+For any $w_1, w_2 \in E \cap \D$, the $\D$-geodesic $\gamma$ joining $w_1$ and $w_2$ remains in the hyperbolically convex lens $E' \cap \D$, so integrating along $\gamma$ gives $d_{\widetilde{R}_L}(z_1, z_2) = d_{U_L}(w_1, w_2) \le (1 + \epsilon_L)\, d_{S_0}(z_1, z_2)$ (and $\lambda_{\widetilde{R}_L}(z_0) \le (1 + \epsilon_L)\lambda_{S_0}(z_0)$ when $z_1 = z_2 = z_0$). By concavity of $\tanh$ on $[0, \infty)$ with $\tanh(0) = 0$, $\tanh((1 + \epsilon_L) u) \le (1 + \epsilon_L)\tanh(u)$ for all $u \ge 0$, so \eqref{eq:poincare-form} gives $\psi_{\widetilde{R}_L}(A) \le (1 + \epsilon_L)\psi_{S_0}(A) \le (1 + \epsilon_L) C(S_0, 2)$ uniformly over all $A \in \R^{2 \times 2}$ with $W(A) \subset \widetilde{R}_L$ and eigenvalues in $K_0$. Hence $\limsup_{L \to \infty} C_{\R}(\widetilde{R}_L, 2) \le C(S_0, 2)$, proving \eqref{eq:rect-lim}.
 
 \medskip\noindent\emph{Step 3: Computer-free numerical separation.}
 Using $e < 2.72$ (so $e^3 < 20.13$, $e^{0.15} < 1.17$, $e^\pi < e^{3.15} < 23.6 < 25$) and $\pi > 3.14$, we have $\tanh(\pi/2) = \frac{e^\pi - 1}{e^\pi + 1} < \frac{12}{13}$, whence
@@ -985,10 +997,15 @@ M.~Crouzeix and C.~Palencia,
 \emph{The numerical range is a $(1+\sqrt{2})$-spectral set},
 SIAM J. Matrix Anal. Appl. \textbf{38} (2017), no.~2, 649-655.
 
+\bibitem{HornJohnson1991}
+R.~A.~Horn and C.~R.~Johnson,
+\emph{Topics in Matrix Analysis},
+Cambridge University Press, 1991.
+
 \bibitem{Malman2024}
 B.~Malman, J.~Mashreghi, R.~O'Loughlin, and T.~Ransford,
 \emph{Double-layer potentials, configuration constants and applications to numerical ranges},
-Int. Math. Res. Not. IMRN (2024), arXiv:2407.19049.
+arXiv:2407.19049 (2024).
 
 \bibitem{OkuboAndo1975}
 K.~Okubo and T.~Ando,
@@ -999,6 +1016,11 @@ Manuscripta Math. \textbf{16} (1975), 385-394.
 V.~Paulsen,
 \emph{Completely Bounded Maps and Operator Algebras},
 Cambridge Studies in Advanced Mathematics, vol.~78, Cambridge University Press, 2002.
+
+\bibitem{Pommerenke1992}
+C.~Pommerenke,
+\emph{Boundary Behaviour of Conformal Maps},
+Grundlehren der mathematischen Wissenschaften, vol.~299, Springer, 1992.
 
 \end{thebibliography}
 
