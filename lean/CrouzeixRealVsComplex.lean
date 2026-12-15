@@ -820,6 +820,21 @@ theorem domain_angle_shift_identity (rho c0 s0 cu su : R)
     (1 + rho * rho) * (c0 * cu + s0 * su) = (1 - rho * rho) * cu + (1 + 1) * rho * su := by
   rw [CRing.left_distrib, ← CRing.mul_assoc, ← CRing.mul_assoc, hc, hs]
 
+/-- Theorem 4a (Exact polynomial identity for the Mittag-Leffler / AM-GM strip comparison):
+    `((A + t²)² + 4 b² t²) - (A - t²)(A - 2 b² + t²) = 2 (b² A + A t² + t⁴ + b² t²)`. -/
+theorem strip_amgm_comparison (A b t : R) :
+    ((A + t * t) * (A + t * t) + ((1 + 1) * (1 + 1)) * (b * b) * (t * t)) -
+      (A - t * t) * (A - (1 + 1) * (b * b) + t * t) =
+    (1 + 1) * ((b * b) * A + A * (t * t) + (t * t) * (t * t) + (b * b) * (t * t)) := by
+  let env : Nat → R := fun | 0 => A | 1 => b | _ => t
+  have hid := poly_eq_of_norm env
+    (.sub (.add (sq (.add x0 (sq x2))) (.mul (.mul p4 (sq x1)) (sq x2)))
+          (.mul (.sub x0 (sq x2)) (.add (.sub x0 (.mul p2 (sq x1))) (sq x2))))
+    (.mul p2 (.add (.add (.add (.mul (sq x1) x0) (.mul x0 (sq x2))) (sq (sq x2))) (.mul (sq x1) (sq x2))))
+    (by decide)
+  simp only [evalPExpr, p2, p4, sq, env, evalInt_two, evalInt_four] at hid
+  exact hid
+
 end CRingPoly
 
 -- ============================================================================
@@ -840,9 +855,9 @@ theorem benchmark_separation_99_100 :
     1478 < 1588 ∧ 1588 < 1605 ∧ 1605 < 1707 := by decide
 
 /-- Origin-symmetric upper bound for all `ρ ∈ [49/50, 1)`:
-    `(50/49) * (1588/1000) < 1621/1000 < 1664/1000`. -/
+    `(50/49) * (158765930/10^8) < 1621/1000 < 1664/1000`. -/
 theorem origin_symmetric_separation :
-    50 * 1588 < 49 * 1621 ∧ 1621 < 1664 := by decide
+    50 * 158765930 < 49 * 1621 * 100000 ∧ 1621 < 1664 := by decide
 
 /-- Asymptotic separation between strip `C(S_0, 2) < 158765930/10^8` and
     vertical rectangle `π / (2 tanh(π/2)) > 171268/10^5`. -/
@@ -864,6 +879,7 @@ end CrouzeixRealVsComplex
 #print axioms CrouzeixRealVsComplex.real_blaschke_midpoint
 #print axioms CrouzeixRealVsComplex.complex_modulus_identity
 #print axioms CrouzeixRealVsComplex.domain_angle_shift_identity
+#print axioms CrouzeixRealVsComplex.strip_amgm_comparison
 #print axioms CrouzeixRealVsComplex.branch2_tail_bound
 #print axioms CrouzeixRealVsComplex.uniform_separation_49_50
 #print axioms CrouzeixRealVsComplex.benchmark_separation_99_100

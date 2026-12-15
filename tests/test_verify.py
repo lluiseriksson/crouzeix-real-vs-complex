@@ -79,7 +79,6 @@ def test_all_zero_float_certificates_and_box_counts():
     assert res["c4_99"]["max_hi"] < Fraction(1605, 1000)
     assert res["c5"]["strip_f0_lo"] > Fraction(1587659298, 10**9)
     assert res["c5"]["strip_f0_hi"] < Fraction(158765930, 10**8)
-    assert res["c5"]["strip_max_hi"] < Fraction(1588, 1000)
     assert res["c5"]["rect_lo"] > Fraction(171268, 100000)
     # Verify exact box counts match paper/main.tex
     tex = (REPO_ROOT / "paper" / "main.tex").read_text(encoding="utf-8")
@@ -90,7 +89,6 @@ def test_all_zero_float_certificates_and_box_counts():
         res["c3_99"]["boxes"],
         res["c4_49"]["boxes"],
         res["c4_99"]["boxes"],
-        res["c5"]["strip_boxes"],
     ]:
         assert str(count) in tex, f"Box count {count} not synchronized in paper/main.tex"
 

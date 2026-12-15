@@ -17,8 +17,10 @@ Certificates verified:
      tail sigma >= 5/2: <= (2 + sqrt(29))/5 < 1478/1000 for ALL rho in (0, 1);
      compact wedge [0, pi/4] x [0, 5/2]:
      <= 1621/1000 for ALL rho in [49/50, 1); <= 1605/1000 for ALL rho in [99/100, 1).
-  5. Exact strip constant enclosure F_0(y_*) in [1587659298/10^9, 158765930/10^8]
-     and 2D global bound C(S_0, 2) < 1588/1000, plus vertical-rectangle lower
+  5. Exact strip constant enclosure C(S_0, 2) = C_R(S_0, 2) = F_0(y_*) in
+     [1587659298/10^9, 158765930/10^8] (together with the exact rational checks
+     for the analytical Mittag-Leffler proof of global b=0 optimality and the
+     hand-checkable bounds at y=58/100, 63/100), plus vertical-rectangle lower
      bound pi / (2 * tanh(pi/2)) > 171268/100000.
 """
 
@@ -791,30 +793,41 @@ def verify_cert4_branch2(rho: Fraction, upper_bound: Fraction) -> dict:
 # ---------------------------------------------------------------------------
 
 def verify_cert5_strip_and_rectangle() -> dict:
-    # 5a. Exact 1D maximum of F_0(y) = tanh(y)*(pi/(4y) + sqrt(1 + (pi/(4y))^2)):
+    # 5a. Analytical global b=0 optimality checks for Psi_{S_0}(0, b, y):
+    #     Threshold t0 = 33/10 (t = 2y):
+    #     (i) For t >= 33/10: sinh^2(t)/cosh(t) > (pi/2)^2 + t^2 (and derivative > 0 since sinh(t) > t^3/6 > 2t)
+    t0 = Fraction(33, 10)
+    sh_t0, ch_t0 = sinh_cosh_rat_iv(t0, bits=100)
+    lhs_t0 = (sh_t0.sq() / ch_t0).round(100)
+    rhs_t0 = (PI_HALF_IV.sq() + IV(t0 * t0)).round(100)
+    assert lhs_t0.lo > rhs_t0.hi, f"Strip tail t>=33/10 check failed: {lhs_t0} vs {rhs_t0}"
+    #     (ii) For t in [0, 33/10], n >= 2: X >= 15*pi^2/4 + t^2; check X*(X - 4*t^2) > pi^2 * t^2 at t = t0
+    X_lo = (IV(Fraction(15, 4)) * PI_IV.sq() + IV(t0 * t0)).lo
+    assert X_lo * (X_lo - 4 * t0 * t0) > PI_IV.hi * PI_IV.hi * t0 * t0
+
+    # 5b. Exact 1D maximum of F_0(y) = tanh(y)*(pi/(4y) + sqrt(1 + (pi/(4y))^2)):
     #     Logarithmic derivative F_0'(y)/F_0(y) = 2/sinh(2y) - c/(y*sqrt(y^2 + c^2)) (c = pi/4),
     #     so sign(F_0'(y)) = -sign(Q(y)) where Q(y) = sinhc(2y)^2 - 1 - (y/c)^2.
     #     Since Q(y)/y^2 = (4/3 - 16/pi^2) + sum_{k>=2} a_k y^{2k-2} with a_k > 0 for all k>=2
-    #     and 4/3 - 16/pi^2 < 0, Q has a unique positive root y_* > 0 and F_0 is strictly
-    #     increasing on (0, y_*] and strictly decreasing on [y_*, inf).
+    #     and 4/3 - 16/pi^2 < 0 (pi^2 < 12), Q has a unique positive root y_* > 0 and F_0 is
+    #     strictly increasing on (0, y_*] and strictly decreasing on [y_*, inf).
     yL = Fraction(6035325698, 10**10)
     yR = Fraction(6035325699, 10**10)
     c_iv = PI_QUARTER_IV
     c_sq = c_iv.sq()
-    # Verify 4/3 < 16/pi^2 (i.e. pi^2 < 12)
     assert PI_IV.hi * PI_IV.hi < Fraction(12)
-    # Verify Q(yL) < 0 and Q(yR) > 0 -> y_* in (yL, yR)
     QL = (sinhc_rat_iv(2 * yL, bits=110).sq() - IV(1) - IV(yL * yL) / c_sq).round(110)
     QR = (sinhc_rat_iv(2 * yR, bits=110).sq() - IV(1) - IV(yR * yR) / c_sq).round(110)
     assert QL.hi < 0, f"Expected Q(yL) < 0, got {QL}"
     assert QR.lo > 0, f"Expected Q(yR) > 0, got {QR}"
-    # Point lower bound at y_pt = 6035325699 / 10^10 (since max_{y>0} F_0(y) >= F_0(y_pt))
+
+    # Point lower bound at y_pt = 6035325699 / 10^10
     y_pt = Fraction(6035325699, 10**10)
     shP, chP = sinh_cosh_rat_iv(y_pt, bits=110)
     thP = (shP / chP).round(110)
     muP = (c_iv / y_pt).round(110)
     f0_pt_iv = (thP * (muP + sqrt_iv(IV(1) + muP.sq(), bits=110))).round(110)
-    # Upper bound on F_0(y_*) over [yL, yR] in a single interval evaluation!
+    # Upper bound on F_0(y_*) over [yL, yR] in a single interval evaluation
     shL, chL = sinh_cosh_rat_iv(yL, bits=110)
     shR, chR = sinh_cosh_rat_iv(yR, bits=110)
     th_iv = IV((shL / chL).lo, (shR / chR).hi)
@@ -822,66 +835,16 @@ def verify_cert5_strip_and_rectangle() -> dict:
     f0_star_iv = (th_iv * (mu_iv + sqrt_iv(IV(1) + mu_iv.sq(), bits=110))).round(110)
     strip_lb = Fraction(1587659298, 10**9)
     strip_ub_1d = Fraction(158765930, 10**8)
-    strip_ub_2d = Fraction(1588, 1000)
     assert f0_pt_iv.lo > strip_lb, f"Strip 1D LB failed: {f0_pt_iv.lo}"
     assert f0_star_iv.hi < strip_ub_1d, f"Strip 1D UB failed: {f0_star_iv.hi}"
 
-    # 5b. Global 2D upper bound on Psi_{S_0}(0, b, y) <= strip_ub_2d for b in [0, pi/2], y >= 0
-    #     Tail y >= 5/2: t <= (pi/2)/(2y) <= pi/10, so Psi <= pi/10 + sqrt(1 + (pi/10)^2) < 1364/1000 < strip_ub_2d.
-    t_tail = (PI_IV / 10).round()
-    psi_tail_hi = (t_tail + sqrt_iv(IV(1) + t_tail.sq())).hi
-    assert psi_tail_hi < Fraction(1364, 1000) < strip_ub_2d
+    # Origin-symmetric Corollary check: (50/49) * C(S_0, 2) < (50/49) * strip_ub_1d < 1621/1000
+    assert Fraction(50, 49) * strip_ub_1d < Fraction(1621, 1000)
 
-    #     Compact box (b, y) in [0, pi/2] x [0, 5/2]:
-    #     Exact monotone factorization:
-    #       R(b, y)/(cosh(2y) + cos(b))
-    #         = [sinhc(2y)/(cosh(2y) + cos(b))]
-    #           * sqrt(1 - (b^2/(b^2 + 4*y^2)) * (1 - sinc(b)^2 / sinhc(2y)^2))
-    #     Factor 1 is strictly decreasing in y >= 0 and increasing in b in [0, pi/2].
-    #     Inside Factor 2: b^2/(b^2 + 4*y^2) >= b_lo^2/(b_lo^2 + 4*y_hi^2), and
-    #     sinc(b)/sinhc(2y) <= sinc(b_lo)/sinhc(2*y_lo) <= 1!
-    p2_lo = PI_HALF_IV.lo
-    p2_hi = PI_HALF_IV.hi
-    p2_sq_hi = p2_hi * p2_hi
-    stack = [(Fraction(0), p2_hi, Fraction(0), Fraction(5, 2))]
-    boxes = 0
-    max_hi = Fraction(0)
-    while stack:
-        b_lo, b_hi, y_lo, y_hi = stack.pop()
-        cos_b_lo = Fraction(0) if b_hi >= p2_lo else sin_cos_rat_iv(b_hi)[1].lo
-        ch2y_lo = sinh_cosh_rat_iv(2 * y_lo)[1].lo
-        den_lo = ch2y_lo + max(Fraction(0), cos_b_lo)
-        rem_b2 = max(Fraction(0), p2_sq_hi - b_lo * b_lo)
-        num2_hi = sqrt_rat_iv(rem_b2).hi + sqrt_rat_iv(p2_sq_hi + 4 * y_hi * y_hi).hi
-        shc_lo_iv = sinhc_rat_iv(2 * y_lo)
-        f1_hi = (IV(shc_lo_iv.hi) / IV(den_lo)).round().hi
-        if b_lo > 0:
-            w_lo = (b_lo * b_lo) / (b_lo * b_lo + 4 * y_hi * y_hi)
-            sinc_b_hi = sinc_rat_iv(b_lo).hi
-            ratio_s_hi = min(Fraction(1), (IV(sinc_b_hi) / IV(shc_lo_iv.lo)).round().hi)
-            rad_hi = max(Fraction(0), Fraction(1) - w_lo * (Fraction(1) - ratio_s_hi * ratio_s_hi))
-            f2_hi = sqrt_rat_iv(rad_hi).hi
-        else:
-            f2_hi = Fraction(1)
-        psi_hi = (IV(f1_hi) * IV(f2_hi) * IV(num2_hi)).round().hi
-        if psi_hi < strip_ub_2d:
-            boxes += 1
-            if psi_hi > max_hi:
-                max_hi = psi_hi
-        else:
-            assert max(b_hi - b_lo, y_hi - y_lo) > Fraction(1, 10**6), (
-                f"Strip bound failed at b=[{b_lo},{b_hi}], y=[{y_lo},{y_hi}], psi_hi={psi_hi}"
-            )
-            if (b_hi - b_lo) >= (y_hi - y_lo):
-                mid = (b_lo + b_hi) / 2
-                stack.append((b_lo, mid, y_lo, y_hi))
-                stack.append((mid, b_hi, y_lo, y_hi))
-            else:
-                mid = (y_lo + y_hi) / 2
-                stack.append((b_lo, b_hi, y_lo, mid))
-                stack.append((b_lo, b_hi, mid, y_hi))
-
-    assert Fraction(50, 49) * strip_ub_2d < Fraction(1621, 1000)
+    # Also verify the coarse hand-checkable bounds at y1=58/100, y2=63/100 used in Theorem 4(c):
+    Q58 = (sinhc_rat_iv(Fraction(116, 100)).sq() - IV(1) - IV(Fraction(58, 100) ** 2) / c_sq).round()
+    Q63 = (sinhc_rat_iv(Fraction(126, 100)).sq() - IV(1) - IV(Fraction(63, 100) ** 2) / c_sq).round()
+    assert Q58.hi < 0 and Q63.lo > 0
 
     # 5c. Vertical-rectangle closed-form constant pi / (2 * tanh(pi/2)) > 171268/100000
     sh_p2 = sinh_iv(PI_HALF_IV)
@@ -898,9 +861,6 @@ def verify_cert5_strip_and_rectangle() -> dict:
         "strip_f0_hi": f0_star_iv.hi,
         "strip_lb": strip_lb,
         "strip_ub_1d": strip_ub_1d,
-        "strip_ub_2d": strip_ub_2d,
-        "strip_boxes": boxes,
-        "strip_max_hi": max_hi,
         "rect_lo": rect_iv.lo,
         "rect_hi": rect_iv.hi,
         "rect_lb": rect_lb,
@@ -963,10 +923,9 @@ def run_all_certificates() -> dict:
 
     c5 = verify_cert5_strip_and_rectangle()
     print(
-        f"[Cert 5] Strip 1D F_0(y_*) in [{_fmt_dec(c5['strip_f0_lo'], 10)}, "
+        f"[Cert 5] Strip C(S_0, 2) = F_0(y_*) in [{_fmt_dec(c5['strip_f0_lo'], 10)}, "
         f"{_fmt_dec(c5['strip_f0_hi'], 10)}] (y_* in [{_fmt_dec(c5['strip_yL'], 10)}, {_fmt_dec(c5['strip_yR'], 10)}]); "
-        f"2D C(S_0, 2) <= {_fmt_dec(c5['strip_max_hi'], 10)} < 1.588 (boxes_2d={c5['strip_boxes']}); "
-        f"rect pi/(2*tanh(pi/2)) > {_fmt_dec(c5['rect_lo'], 8)} > 1.71268 PASS"
+        f"analytic b=0 checks PASS; rect pi/(2*tanh(pi/2)) > {_fmt_dec(c5['rect_lo'], 8)} > 1.71268 PASS"
     )
 
     print("ALL_ZERO_FLOAT_CERTIFICATES_PASS")
