@@ -715,10 +715,11 @@ def verify_cert3_branch1(rho: Fraction, upper_bound: Fraction) -> dict:
 
 def verify_cert4_branch2(rho: Fraction, upper_bound: Fraction) -> dict:
     """Certify Branch 2 tail (sigma >= 5/2) and compact wedge [0, pi/4] x [0, 5/2]."""
-    # 4a. Exact tail bound: for sigma >= 5/2, Psi <= (2 + sqrt(29))/5 < 1478/1000
+    # 4a. Exact tail bound: for sigma >= 5/2, Psi <= (2 + sqrt(29))/5 < 147703297/10^8 < 1478/1000
     tail_bound = Fraction(1478, 1000)
-    # Check (5 * 1478 - 2000)^2 > 29 * 1000^2
+    # Check (5 * 1478 - 2000)^2 > 29 * 1000^2 and outward-rounded 8-digit bound 1.47703297
     assert (5 * 1478 - 2000) ** 2 > 29 * (1000 ** 2)
+    assert (5 * 147703297 - 2 * 10**8) ** 2 > 29 * (10**16)
     assert tail_bound < upper_bound
 
     # 4b. Compact wedge (u, sigma) in [0, pi_hi/4] x [0, 5/2]
@@ -854,6 +855,13 @@ def verify_cert5_strip_and_rectangle() -> dict:
     rect_lb = Fraction(171268, 100000)
     assert rect_iv.lo > rect_lb, f"Rectangle LB failed: {rect_iv.lo}"
 
+    # 5d. Explicit computer-free finite threshold L >= 8: Y_L - 5/2 > 9/2, tanh(9/2) > 1999/2000
+    sh_92, ch_92 = sinh_cosh_rat_iv(Fraction(9, 2), bits=80)
+    tanh_92 = (sh_92 / ch_92).round(80)
+    assert tanh_92.lo > Fraction(1999, 2000)
+    assert Fraction(2000, 1999) * Fraction(16983, 10000) < Fraction(16992, 10000)
+    assert Fraction(16992, 10000) < Fraction(17008, 10000) < rect_iv.lo
+
     return {
         "strip_yL": yL,
         "strip_yR": yR,
@@ -867,10 +875,18 @@ def verify_cert5_strip_and_rectangle() -> dict:
     }
 
 
-def _fmt_dec(q: Fraction, digits: int = 10) -> str:
-    """Exact decimal truncation of a non-negative Fraction without using float."""
+def _fmt_dec_lo(q: Fraction, digits: int = 10) -> str:
+    """Exact downward-rounded (floor) decimal formatting of a non-negative Fraction without float."""
     scale = 10 ** digits
     v = (q.numerator * scale) // q.denominator
+    whole, frac = divmod(v, scale)
+    return f"{whole}.{frac:0{digits}d}"
+
+
+def _fmt_dec_hi(q: Fraction, digits: int = 10) -> str:
+    """Exact outward/upward-rounded (ceil) decimal formatting of a non-negative Fraction without float."""
+    scale = 10 ** digits
+    v = (q.numerator * scale + q.denominator - 1) // q.denominator
     whole, frac = divmod(v, scale)
     return f"{whole}.{frac:0{digits}d}"
 
@@ -883,38 +899,38 @@ def run_all_certificates() -> dict:
     c1 = verify_cert1_uniform_disk()
     print(
         f"[Cert 1] Uniform complex disk (rho in [49/50, 1)): "
-        f"boxes={c1['boxes']}, lb>{_fmt_dec(c1['lb_lo'], 8)} > {_fmt_dec(c1['target'], 3)} PASS"
+        f"boxes={c1['boxes']}, lb>{_fmt_dec_lo(c1['lb_lo'], 8)} > {_fmt_dec_lo(c1['target'], 3)} PASS"
     )
 
     c2 = verify_cert2_benchmark_ellipse()
     print(
         f"[Cert 2] Benchmark complex ellipse (rho = 99/100): "
-        f"boxes={c2['boxes']}, psi in [{_fmt_dec(c2['psi_lo'], 8)}, {_fmt_dec(c2['psi_hi'], 8)}] "
-        f"> {_fmt_dec(c2['target'], 3)} PASS"
+        f"boxes={c2['boxes']}, psi in [{_fmt_dec_lo(c2['psi_lo'], 8)}, {_fmt_dec_hi(c2['psi_hi'], 8)}] "
+        f"> {_fmt_dec_lo(c2['target'], 3)} PASS"
     )
 
     c3_49 = verify_cert3_branch1(Fraction(49, 50), Fraction(1604, 1000))
     print(
         f"[Cert 3a] Branch 1 uniform (rho in [49/50, 1)): "
-        f"boxes={c3_49['boxes']}, max_hi={_fmt_dec(c3_49['max_hi'], 8)} < 1.604 PASS"
+        f"boxes={c3_49['boxes']}, max_hi<={_fmt_dec_hi(c3_49['max_hi'], 8)} < 1.604 PASS"
     )
     c3_99 = verify_cert3_branch1(Fraction(99, 100), Fraction(1588, 1000))
     print(
         f"[Cert 3b] Branch 1 benchmark (rho in [99/100, 1)): "
-        f"boxes={c3_99['boxes']}, max_hi={_fmt_dec(c3_99['max_hi'], 8)} < 1.588 PASS"
+        f"boxes={c3_99['boxes']}, max_hi<={_fmt_dec_hi(c3_99['max_hi'], 8)} < 1.588 PASS"
     )
 
     c4_49 = verify_cert4_branch2(Fraction(49, 50), Fraction(1621, 1000))
     print(
         f"[Cert 4a] Branch 2 uniform (rho in [49/50, 1)): "
-        f"boxes={c4_49['boxes']}, max_hi={_fmt_dec(c4_49['max_hi'], 8)} < 1.621, "
-        f"min_p>{_fmt_dec(c4_49['min_p'], 6)} PASS"
+        f"boxes={c4_49['boxes']}, max_hi<={_fmt_dec_hi(c4_49['max_hi'], 8)} < 1.621, "
+        f"min_p>{_fmt_dec_lo(c4_49['min_p'], 6)} PASS"
     )
     c4_99 = verify_cert4_branch2(Fraction(99, 100), Fraction(1605, 1000))
     print(
         f"[Cert 4b] Branch 2 benchmark (rho in [99/100, 1)): "
-        f"boxes={c4_99['boxes']}, max_hi={_fmt_dec(c4_99['max_hi'], 8)} < 1.605, "
-        f"min_p>{_fmt_dec(c4_99['min_p'], 6)} PASS"
+        f"boxes={c4_99['boxes']}, max_hi<={_fmt_dec_hi(c4_99['max_hi'], 8)} < 1.605, "
+        f"min_p>{_fmt_dec_lo(c4_99['min_p'], 6)} PASS"
     )
 
     # Check strict separations
@@ -923,9 +939,9 @@ def run_all_certificates() -> dict:
 
     c5 = verify_cert5_strip_and_rectangle()
     print(
-        f"[Cert 5] Strip C(S_0, 2) = F_0(y_*) in [{_fmt_dec(c5['strip_f0_lo'], 10)}, "
-        f"{_fmt_dec(c5['strip_f0_hi'], 10)}] (y_* in [{_fmt_dec(c5['strip_yL'], 10)}, {_fmt_dec(c5['strip_yR'], 10)}]); "
-        f"analytic b=0 checks PASS; rect pi/(2*tanh(pi/2)) > {_fmt_dec(c5['rect_lo'], 8)} > 1.71268 PASS"
+        f"[Cert 5] Strip C(S_0, 2) = F_0(y_*) in [{_fmt_dec_lo(c5['strip_f0_lo'], 10)}, "
+        f"{_fmt_dec_hi(c5['strip_f0_hi'], 10)}] (y_* in [{_fmt_dec_lo(c5['strip_yL'], 10)}, {_fmt_dec_hi(c5['strip_yR'], 10)}]); "
+        f"analytic b=0 checks PASS; rect pi/(2*tanh(pi/2)) > {_fmt_dec_lo(c5['rect_lo'], 8)} > 1.71268 PASS"
     )
 
     print("ALL_ZERO_FLOAT_CERTIFICATES_PASS")

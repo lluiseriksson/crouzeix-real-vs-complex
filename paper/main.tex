@@ -32,6 +32,7 @@
 \DeclareMathOperator{\sinc}{sinc}
 \DeclareMathOperator{\sinhc}{sinhc}
 \DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\cl}{cl}
 
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\R}{\mathbb{R}}
@@ -41,7 +42,7 @@
 \newcommand{\N}{\mathbb{N}}
 
 \title{Real versus Complex Spectral Constants on Symmetric Convex Domains:\\
-A Negative Answer to Crouzeix's Open Problem 14 at \texorpdfstring{$d = 2$}{d = 2}}
+Resolution of Crouzeix's Open Problem 14 at \texorpdfstring{$d = 2$}{d = 2}}
 \author{Lluis Eriksson}
 \date{December 2026}
 
@@ -49,7 +50,7 @@ A Negative Answer to Crouzeix's Open Problem 14 at \texorpdfstring{$d = 2$}{d = 
 \maketitle
 
 \begin{abstract}
-In his 2016 survey on numerical-range spectral constants (\emph{SIAM J. Matrix Anal. Appl.} 37(1), Section~11, Open Problem~14), Michel Crouzeix asked whether, for a convex domain $\Omega \subset \C$ symmetric with respect to the real axis ($\overline{\Omega} = \Omega$), restricting the matrices $A$ to have real entries changes the finite-dimensional spectral constants $C(\Omega, d)$ or $C_{cb}(\Omega, d)$, and more generally whether extremizers realizing $C(\Omega, d)$ inherit properties from the symmetries of $\Omega$. We settle the first question negatively at $d = 2$ (for both $C$ and $C_{cb}$), establish failure of both $\Z_2$ symmetries for all high-value $2 \times 2$ matrices on an explicit doubly symmetric family, and contrast this with the dimension-free equality $C_{\R}(\Omega) = C(\Omega)$ and $C_{\R, cb}(\Omega) = C_{cb}(\Omega)$ obtained via standard realification ($C(\Omega, d) \le C_{\R}(\Omega, 2d) \le C(\Omega, 2d)$); the finite-dimensional question for $d \ge 3$ remains open.
+In his 2016 survey on numerical-range spectral constants (\emph{SIAM J. Matrix Anal. Appl.} 37(1), Section~11, Open Problem~14), Michel Crouzeix asked whether, for a convex domain $\Omega \subset \C$ symmetric with respect to the real axis ($\overline{\Omega} = \Omega$), restricting the matrices $A$ to have real entries changes the finite-dimensional spectral constants $C(\Omega, d)$ or $C_{cb}(\Omega, d)$, and more generally whether extremizers realizing $C(\Omega, d)$ inherit properties from the symmetries of $\Omega$. We settle the first question at $d = 2$ (proving that restricting to $\R^{2 \times 2}$ strictly lowers both $C$ and $C_{cb}$), establish failure of both $\Z_2$ symmetries for all high-value $2 \times 2$ matrices on an explicit doubly symmetric family, and contrast this with the dimension-free equality $C_{\R}(\Omega) = C(\Omega)$ and $C_{\R, cb}(\Omega) = C_{cb}(\Omega)$ obtained via standard realification ($C(\Omega, d) \le C_{\R}(\Omega, 2d) \le C(\Omega, 2d)$); the finite-dimensional question for $d \ge 3$ remains open.
 
 On the continuum of smooth, real-analytic, strictly convex, doubly symmetric bounded domains $\Omega_\rho = \arctan(\rho\D)$, we prove using an exact $2 \times 2$ rank-one Stein certificate, a two-branch analytic reduction, and exact-rational interval arithmetic that for every $\rho \in [\frac{49}{50}, 1)$,
 \[
@@ -57,7 +58,7 @@ C_{\R}(\Omega_\rho, 2) = C_{\R, cb}(\Omega_\rho, 2) < \frac{1621}{1000} < \frac{
 \]
 and at $\rho = \frac{99}{100}$, $C_{\R}(\Omega_{99/100}, 2) < \frac{1605}{1000} < \frac{1707}{1000} < C(\Omega_{99/100}, 2)$. Consequently, for every $\rho \in [\frac{49}{50}, 1)$, every $A \in \C^{2 \times 2}$ with $W(A) \subset \Omega_\rho$ and $\psi_{\Omega_\rho}(A) \ge \frac{1621}{1000}$ (a non-empty set containing all but finitely many terms of every maximizing sequence) satisfies $\overline{W(A)} \ne W(A)$ and $-W(A) \ne W(A)$.
 
-We also give a self-contained analytic proof (via an elementary compact maximum principle, Mittag-Leffler series, and AM-GM) that for the strip $S_0 = \{|\re z| < \frac{\pi}{4}\}$, $C(S_0, 2) = C_{\R}(S_0, 2) = \max_{y > 0} F_0(y) \in [\frac{1587659298}{10^9}, \frac{158765930}{10^8}]$, correcting the seventh decimal digit of the numerical value $1.5876598$ reported by Crouzeix in 2016. Combining this with Schwarz reflection and Poincar\'e metric distortion yields a completely computer-free proof that $C_{\R}(R_L, 2) < C(R_L, 2)$ for all sufficiently tall vertical rectangles $R_L = (-1, 1) \times (-L - 1, L + 1)$, where $C(R_L, 2) \ge \pi/(2\tanh(\pi/2)) > \frac{171268}{100000}$ for all $L > 0$ while $\lim_{L \to \infty} C_{\R}(R_L, 2) = C(S_0, 2)$. Companion verification scripts and a Lean~4 formalization of the algebraic core are publicly available.
+We also give a self-contained analytic proof (via an elementary compact maximum principle, Mittag-Leffler series, and AM-GM) that for the strip $S_0 = \{|\re z| < \frac{\pi}{4}\}$, $C(S_0, 2) = C_{\R}(S_0, 2) = \max_{y > 0} F_0(y)$, and certify by exact-rational arithmetic that $F_0(y_*) \in [\frac{1587659298}{10^9}, \frac{158765930}{10^8}]$, correcting the seventh decimal digit of the numerical value $1.5876598$ reported by Crouzeix in 2016. Combining the analytic strip bound with intrinsic hyperbolic balls yields a completely computer-free proof that $C_{\R}(R_L, 2) < C(R_L, 2)$ for every vertical rectangle $R_L = (-1, 1) \times (-L - 1, L + 1)$ with $L \ge 8$, where $C(R_L, 2) \ge \pi/(2\tanh(\pi/2)) > \frac{171268}{100000}$ for all $L > 0$ while $\lim_{L \to \infty} C_{\R}(R_L, 2) = C(S_0, 2)$. Companion verification scripts and a Lean~4 formalization of the algebraic core are publicly available.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -74,7 +75,7 @@ where $\|f\|_{H^\infty(\Omega)} := \sup_{z \in \Omega} |f(z)|$, $\|F\|_{H^\infty
 C(\Omega, d) &:= \sup \bigl\{ \psi_\Omega(A) : A \in \C^{d \times d},\; W(A) \subset \Omega \bigr\}, \label{eq:def-C} \\
 C_{cb}(\Omega, d) &:= \sup \bigl\{ \psi_{cb,\Omega}(A) : A \in \C^{d \times d},\; W(A) \subset \Omega \bigr\}, \label{eq:def-Ccb}
 \end{align}
-with dimension-free suprema $C(\Omega) := \sup_{d \ge 1} C(\Omega, d)$ and $C_{cb}(\Omega) := \sup_{d \ge 1} C_{cb}(\Omega, d)$. When $\Omega$ is symmetric with respect to the real axis ($\overline{\Omega} = \Omega$), we define the corresponding \emph{real-matrix spectral constants} by restricting $A$ in \eqref{eq:def-C} and \eqref{eq:def-Ccb} to $\R^{d \times d}$:
+with dimension-free suprema $C(\Omega) := \sup_{d \ge 1} C(\Omega, d)$ and $C_{cb}(\Omega) := \sup_{d \ge 1} C_{cb}(\Omega, d)$. Throughout this paper, for any subset $E \subset \C$ we write $\overline{E} := \{\bar{z} : z \in E\}$ for complex conjugation and $\cl(E)$ for topological closure. When $\Omega$ is symmetric with respect to the real axis ($\overline{\Omega} = \Omega$), we define the corresponding \emph{real-matrix spectral constants} by restricting $A$ in \eqref{eq:def-C} and \eqref{eq:def-Ccb} to $\R^{d \times d}$:
 \begin{align*}
 C_{\R}(\Omega, d) &:= \sup \bigl\{ \psi_\Omega(A) : A \in \R^{d \times d},\; W(A) \subset \Omega \bigr\}, \\
 C_{\R, cb}(\Omega, d) &:= \sup \bigl\{ \psi_{cb,\Omega}(A) : A \in \R^{d \times d},\; W(A) \subset \Omega \bigr\},
@@ -83,7 +84,7 @@ together with $C_{\R}(\Omega) := \sup_{d \ge 1} C_{\R}(\Omega, d)$ and $C_{\R, c
 
 \begin{remark}[Interior versus closure conventions]
 \label{rem:closure}
-If $\Omega = \overline{\Omega}$ is open and convex, choosing any base point $z_0 \in \Omega \cap \R$ and contracting $A_\delta := (1 - \delta) A + \delta z_0 I$ ($\delta \in (0, 1)$) maps every $A$ with $W(A) \subset \overline{\Omega}$ into $W(A_\delta) \subset \Omega$ while preserving $\R^{d \times d}$. Conversely, for any $f \in H^\infty(\Omega)$ with $\|f\|_{H^\infty(\Omega)} \le 1$, the dilated function $f_\delta(z) := f(z_0 + (1 - \delta)(z - z_0))$ is holomorphic on a neighborhood of $\overline{\Omega}$ (for bounded $\Omega$, and on $\overline{\Omega}$ in general, with $\|f_\delta\|_{H^\infty(\Omega)} \le 1$) and satisfies $f_\delta(A) = f(A_\delta) \to f(A)$ as $\delta \to 0^+$ whenever $\sigma(A) \subset \Omega$. Thus replacing $W(A) \subset \Omega$ and $f \in H^\infty(\Omega)$ by $W(A) \subset \overline{\Omega}$ and $f$ holomorphic on a neighborhood of $\overline{\Omega}$ (or $f \in A(\Omega)$ for bounded $\Omega$) leaves $C(\Omega, d)$, $C_{\R}(\Omega, d)$, $C_{cb}(\Omega, d)$, and $C_{\R, cb}(\Omega, d)$ unchanged. As in Crouzeix~\cite{Crouzeix2016}, $W(A)$ for $A \in \R^{d \times d}$ denotes the \emph{complex} numerical range $\{ \langle Av, v \rangle : v \in \C^d,\; \|v\|_2 = 1 \}$.
+If $\Omega = \overline{\Omega}$ is open and convex, choosing any base point $z_0 \in \Omega \cap \R$ and contracting $A_\delta := (1 - \delta) A + \delta z_0 I$ ($\delta \in (0, 1)$) maps every $A$ with $W(A) \subset \cl(\Omega)$ into $W(A_\delta) \subset \Omega$ while preserving $\R^{d \times d}$. Conversely, for any $f \in H^\infty(\Omega)$ with $\|f\|_{H^\infty(\Omega)} \le 1$, the dilated function $f_\delta(z) := f(z_0 + (1 - \delta)(z - z_0))$ is holomorphic on the open convex domain $z_0 + (1 - \delta)^{-1}(\Omega - z_0) \supset \cl(\Omega)$ (with $\|f_\delta\|_{H^\infty(\Omega)} \le 1$) and satisfies $f_\delta(A) = f(A_\delta) \to f(A)$ as $\delta \to 0^+$ whenever $\sigma(A) \subset \Omega$. Thus replacing $W(A) \subset \Omega$ and $f \in H^\infty(\Omega)$ by $W(A) \subset \cl(\Omega)$ and $f$ holomorphic on a neighborhood of $\cl(\Omega)$ (or $f \in A(\Omega)$ for bounded $\Omega$) leaves $C(\Omega, d)$, $C_{\R}(\Omega, d)$, $C_{cb}(\Omega, d)$, and $C_{\R, cb}(\Omega, d)$ unchanged. As in Crouzeix~\cite{Crouzeix2016}, $W(A)$ for $A \in \R^{d \times d}$ denotes the \emph{complex} numerical range $\{ \langle Av, v \rangle : v \in \C^d,\; \|v\|_2 = 1 \}$.
 \end{remark}
 
 In~\cite{Crouzeix2004,Crouzeix2007}, Crouzeix conjectured that $C(\Omega) \le 2$ for every convex domain $\Omega$, proved $C(\Omega, 2) \le 2$, and with Palencia~\cite{CrouzeixPalencia2017} established $C(\Omega) \le 1 + \sqrt{2}$; for the unit disk, the exact value $C(\D) = C_{cb}(\D) = 2$ is a classical theorem of Okubo and Ando~\cite{OkuboAndo1975} (see also~\cite{BadeaCrouzeixDelyon2006,Bickel2020,Malman2024}). In his 2016 survey~\cite{Crouzeix2016}, Crouzeix observed that numerical extremizers for the horizontal strip at $d = 2, 4$ appeared to be real and symmetric, and posed the following open problem in Section~11:
@@ -132,7 +133,7 @@ Then:
 \label{eq:Psi-formula}
 \psi_{\D}(B) = \psi_{cb,\D}(B) = \Psi(r, t) := \max\!\left(1,\; \frac{t + \sqrt{t^2 + r^2}}{1 + \sqrt{1 - r^2}}\right).
 \end{equation}
-Equivalently, for any simply connected proper open domain $\Omega \subsetneq \C$ with Riemann map $\varphi \colon \Omega \to \D$ and any $A \in \C^{2 \times 2}$ with $\sigma(A) \subset \Omega$, eigenvalues $z_1, z_2 \in \Omega$, and Schur off-diagonal norm $s = \bigl(\|A\|_F^2 - |z_1|^2 - |z_2|^2\bigr)^{1/2} \ge 0$, define the hyperbolic distance $d_\Omega(z_1, z_2) := \artanh\bigl(\frac{|\varphi(z_2) - \varphi(z_1)|}{|1 - \overline{\varphi(z_1)}\varphi(z_2)|}\bigr)$ (which equals half the standard curvature-$(-1)$ Poincar\'e distance, matching the metric density $\lambda_\Omega(z_0) := \frac{|\varphi'(z_0)|}{1 - |\varphi(z_0)|^2}$), and set $\mu := s / |z_2 - z_1|$ when $z_1 \ne z_2$. Then
+Consequently, for any simply connected proper open domain $\Omega \subsetneq \C$ with Riemann map $\varphi \colon \Omega \to \D$ and any $A \in \C^{2 \times 2}$ with $\sigma(A) \subset \Omega$, eigenvalues $z_1, z_2 \in \Omega$, and Schur off-diagonal norm $s = \bigl(\|A\|_F^2 - |z_1|^2 - |z_2|^2\bigr)^{1/2} \ge 0$, define the hyperbolic distance $d_\Omega(z_1, z_2) := \artanh\bigl(\frac{|\varphi(z_2) - \varphi(z_1)|}{|1 - \overline{\varphi(z_1)}\varphi(z_2)|}\bigr)$ (which equals half the standard curvature-$(-1)$ Poincar\'e distance, matching the metric density $\lambda_\Omega(z_0) := \frac{|\varphi'(z_0)|}{1 - |\varphi(z_0)|^2}$), and set $\mu := s / |z_2 - z_1|$ when $z_1 \ne z_2$. Then
 \begin{equation}
 \label{eq:poincare-form}
 \psi_\Omega(A) = \psi_{cb,\Omega}(A) =
@@ -150,7 +151,7 @@ C_{\R}(\Omega, 2) = C_{\R, cb}(\Omega, 2)
 C(\Omega, 2) = C_{cb}(\Omega, 2).
 \]
 (For $\Omega = \C$, Liouville's theorem trivially gives all four constants equal to $1$.)
-\item \textup{(Real-symmetric Blaschke factor)} Let $\Omega \subsetneq \C$ be a proper open convex domain with $\overline{\Omega} = \Omega$ and let $A \in \R^{2 \times 2}$ satisfy $\sigma(A) \subset \Omega$. Then $\psi_\Omega(A)$ is attained by a real-symmetric M\"obius-Blaschke factor $f \in H^\infty(\Omega)$ satisfying $f(\bar{z}) = \overline{f(z)}$ for all $z \in \Omega$.
+\item \textup{(Real-symmetric Blaschke product of degree at most $1$)} Let $\Omega \subsetneq \C$ be a proper open convex domain with $\overline{\Omega} = \Omega$, let $\varphi_\Omega \colon \Omega \to \D$ be the Riemann map normalized at a point $x_0 \in \Omega \cap \R$ by $\varphi_\Omega(x_0) = 0$ and $\varphi_\Omega'(x_0) > 0$, and let $A \in \R^{2 \times 2}$ satisfy $\sigma(A) \subset \Omega$. Then $\psi_\Omega(A)$ is attained by a real-symmetric Blaschke product of degree at most $1$ composed with $\varphi_\Omega$ (the constant function $f \equiv 1$ when $\psi_\Omega(A) = 1$, and a genuine degree-$1$ real-symmetric M\"obius-Blaschke factor $f = m_a \circ \varphi_\Omega$ with $a \in (-1, 1)$ whenever $\psi_\Omega(A) > 1$), satisfying $f(\bar{z}) = \overline{f(z)}$ for all $z \in \Omega$.
 \end{enumerate}
 \end{proposition}
 
@@ -170,7 +171,7 @@ For every $\rho \in \bigl[\frac{49}{50}, 1\bigr)$, the real and complex $2 \time
 \label{eq:unif-sep}
 C_{\R}(\Omega_\rho, 2) = C_{\R, cb}(\Omega_\rho, 2) < \frac{1621}{1000} < \frac{1664}{1000} < C(\Omega_\rho, 2) = C_{cb}(\Omega_\rho, 2).
 \end{equation}
-Specifically, for every $\rho \in \bigl[\frac{49}{50}, 1\bigr)$, the complex nilpotent matrix
+Specifically, for every $\rho \in \bigl[\frac{49}{50}, 1\bigr)$, the complex shifted-nilpotent matrix (nontrivial Jordan block)
 \[
 A_\rho := \begin{pmatrix} i\bigl(H_\rho - \frac{7}{10}\bigr) & \frac{627}{500} \\ 0 & i\bigl(H_\rho - \frac{7}{10}\bigr) \end{pmatrix}
 \]
@@ -197,7 +198,7 @@ Let $\rho \in \bigl[\frac{49}{50}, 1\bigr)$. For every matrix $A \in \C^{2 \time
 \item $A$ is not unitarily similar to any real matrix, and $\overline{W(A)} \ne W(A)$;
 \item $-W(A) \ne W(A)$, so $A$ is not origin-symmetric either (even allowing tilted origin-centered ellipses).
 \end{enumerate}
-The same conclusions hold for any boundary-touching matrix $A \in \C^{2 \times 2}$ with $W(A) \subset \overline{\Omega_\rho}$ satisfying $\limsup_{\delta \to 0^+} \psi_{\Omega_\rho}\bigl((1 - \delta) A\bigr) \ge \frac{1621}{1000}$.
+The same conclusions hold for any boundary-touching matrix $A \in \C^{2 \times 2}$ with $W(A) \subset \cl(\Omega_\rho)$ satisfying $\limsup_{\delta \to 0^+} \psi_{\Omega_\rho}\bigl((1 - \delta) A\bigr) \ge \frac{1621}{1000}$.
 \end{corollary}
 
 \begin{theorem}[Exact Strip Constant, Asymptotic Limit, and Computer-Free Rectangle Separation]
@@ -233,7 +234,7 @@ while
 \label{eq:rect-lim}
 \lim_{L \to \infty} C_{\R}(R_L, 2) = C(S_0, 2) = 1.5876592981\dots.
 \end{equation}
-Consequently, there exists $L_0 > 0$ such that $C_{\R}(R_L, 2) = C_{\R, cb}(R_L, 2) < C(R_L, 2) = C_{cb}(R_L, 2)$ for every $L \ge L_0$, with a completely computer-free proof (no explicit $L_0$ is extracted in Part~(c), whereas Theorem~\ref{thm:uniform-sep} gives an explicit threshold on $\Omega_\rho$).
+Consequently, $C_{\R}(R_L, 2) = C_{\R, cb}(R_L, 2) < C(R_L, 2) = C_{cb}(R_L, 2)$ holds for every $L \ge 8$, with a completely computer-free proof.
 \end{enumerate}
 \end{theorem}
 
@@ -253,22 +254,22 @@ Table~\ref{tab:summary} summarizes all certified rational bounds and their verif
 
 \begin{table}[t]
 \centering
-\caption{Summary of exact certified rational bounds (verified in \texttt{verify/verify\_zero\_float.py}) and matching formal proofs.}
+\caption{Summary of exact certified rational bounds, outward-rounded decimal enclosures (verified in \texttt{verify\_zero\_float.py}), and matching formal proofs.}
 \label{tab:summary}
 \footnotesize
 \begin{tabular}{@{}llll@{}}
 \toprule
-Quantity & Certified bound & 50-digit check & Boxes / Method \\
+Quantity & Certified bound & Outward-rounded value & Boxes / Method \\
 \midrule
 $C(\Omega_\rho, 2)$, $\rho \in [\frac{49}{50}, 1)$ & $> 1664/1000$ & $> 1.66410815$ & 90 boxes (Cert.~1) \\
 $C(\Omega_{99/100}, 2)$ & $> 1707/1000$ & $\ge 1.70703160$ & 201 boxes (Cert.~2) \\
-$C_{\R}(\Omega_\rho, 2)$ Br.~1, $\rho \in [\frac{49}{50}, 1)$ & $< 1604/1000$ & $\le 1.60398243$ & 386 boxes (Cert.~3a) \\
-$C_{\R}(\Omega_{99/100}, 2)$ Br.~1 & $< 1588/1000$ & $\le 1.58798485$ & 342 boxes (Cert.~3b) \\
-$C_{\R}(\Omega_\rho, 2)$ Br.~2 tail ($\sigma \ge \frac{5}{2}$) & $< 1478/1000$ & $\le 1.47703296$ & Analytic + Lean \\
-$C_{\R}(\Omega_\rho, 2)$ Br.~2, $\rho \in [\frac{49}{50}, 1)$ & $< 1621/1000$ & $\le 1.62099527$ & 1284 boxes (Cert.~4a) \\
-$C_{\R}(\Omega_{99/100}, 2)$ Br.~2 & $< 1605/1000$ & $\le 1.60499312$ & 898 boxes (Cert.~4b) \\
-$F_0(y_*) = C(S_0, 2)$ & $\in [\frac{1587659298}{10^9}, \frac{158765930}{10^8}]$ & $1.5876592981$ & Analytic + 1 box \\
-$C(R_L, 2)$, all $L > 0$ & $> 171268/100000$ & $\ge 1.71268857$ & 4-line analytic \\
+$C_{\R}(\Omega_\rho, 2)$ Br.~1, $\rho \in [\frac{49}{50}, 1)$ & $< 1604/1000$ & $\le 1.60398244$ & 386 boxes (Cert.~3a) \\
+$C_{\R}(\Omega_{99/100}, 2)$ Br.~1 & $< 1588/1000$ & $\le 1.58798486$ & 342 boxes (Cert.~3b) \\
+$C_{\R}(\Omega_\rho, 2)$ Br.~2 tail ($\sigma \ge \frac{5}{2}$) & $< 1478/1000$ & $\le 1.47703297$ & Analytic + Lean \\
+$C_{\R}(\Omega_\rho, 2)$ Br.~2, $\rho \in [\frac{49}{50}, 1)$ & $< 1621/1000$ & $\le 1.62099528$ & 1284 boxes (Cert.~4a) \\
+$C_{\R}(\Omega_{99/100}, 2)$ Br.~2 & $< 1605/1000$ & $\le 1.60499313$ & 898 boxes (Cert.~4b) \\
+$F_0(y_*) = C(S_0, 2)$ & $\in [\frac{1587659298}{10^9}, \frac{158765930}{10^8}]$ & $1.5876592981\dots$ & Analytic + 1 box \\
+$C(R_L, 2)$, all $L > 0$ & $> 171268/100000$ & $\ge 1.71268857$ & Analytic + Cert.~5c \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -314,7 +315,7 @@ Taking suprema over $F$ and then over $A \in \C^{d \times d}$ with $W(A) \subset
 \section{Exact \texorpdfstring{$2 \times 2$}{2x2} Spectral Constant Theory: Proof of Proposition~\ref{prop:2x2-exact}}
 \label{sec:2x2-exact}
 
-Equivalent $2 \times 2$ spectral constant formulas and scalar-to-completely-bounded equalities on $2 \times 2$ matrices are well known from Pick interpolation and the literature on $K$-spectral sets~\cite{Crouzeix2004,BadeaCrouzeixDelyon2006,BadeaBeckermannCrouzeix2009}. We include a short, self-contained algebraic proof via an explicit rank-one Stein contraction certificate because we rely on the exact bi-monotonicity, Poincar\'e-distance form, and real-symmetric Blaschke factor throughout Sections~\ref{sec:omega-rho} and~\ref{sec:strip-rect}.
+Equivalent $2 \times 2$ spectral constant formulas and scalar-to-completely-bounded equalities on $2 \times 2$ matrices are well known from Pick interpolation and the literature on $K$-spectral sets~\cite{Crouzeix2004,BadeaCrouzeixDelyon2006,BadeaBeckermannCrouzeix2009}. We include a short, self-contained algebraic proof via an explicit rank-one Stein contraction certificate because we rely on the exact bi-monotonicity and Poincar\'e-distance form throughout Sections~\ref{sec:omega-rho} and~\ref{sec:strip-rect} (part~(d) is included as a structural contrast showing that real $2 \times 2$ matrices always admit real-symmetric Blaschke test functions).
 
 \begin{proof}[Proof of Proposition~\ref{prop:2x2-exact}]
 Let $B = \begin{psmallmatrix} w_1 & \gamma \\ 0 & w_2 \end{psmallmatrix}$ with $|w_1|, |w_2| < 1$, and define $r, t$ as in \eqref{eq:rt-def}. Since every M\"obius automorphism $m_a(z) := (z - a)/(1 - \bar{a} z)$ ($|a| < 1$) and every rotation $z \mapsto e^{-i\phi} z$ ($\phi \in \R$) is a biholomorphism of $\D$ onto $\D$, composition preserves both $\psi_{\D}$ and $\psi_{cb,\D}$ on $\{T \in \C^{2 \times 2} : \sigma(T) \subset \D\}$. Computing $m_{w_1}(B) = (I - \bar{w}_1 B)^{-1}(B - w_1 I)$ directly gives
@@ -435,7 +436,7 @@ For $g(w) = \arctan(w)$ on $\D$, we have $g'(w) = (1 + w^2)^{-1}$ and $g''(w) = 
 \[
 1 + \re\!\left(\frac{w g''(w)}{g'(w)}\right) = \re\!\left(\frac{1 - w^2}{1 + w^2}\right) = \frac{1 - |w|^4}{|1 + w^2|^2} > 0 \qquad \forall w \in \D.
 \]
-By Study's theorem~\cite[Chapter~2]{Pommerenke1992}, $g$ is univalent on $\D$ and maps every disk $\rho\D$ ($\rho \in (0, 1)$) onto a bounded, real-analytic, strictly convex domain. Since $g(-w) = -g(w)$ and $g(\bar{w}) = \overline{g(w)}$, $\Omega_\rho$ is doubly symmetric. For $z = x + i y$ with $|x| < \frac{\pi}{4}$,
+By Study's convexity criterion~\cite[Theorem~2.11]{Duren1983}, $g$ is univalent on $\D$ and maps every disk $\rho\D$ ($\rho \in (0, 1)$) onto a bounded, real-analytic, strictly convex domain. Since $g(-w) = -g(w)$ and $g(\bar{w}) = \overline{g(w)}$, $\Omega_\rho$ is doubly symmetric. For $z = x + i y$ with $|x| < \frac{\pi}{4}$,
 \[
 |\tan(x + i y)|^2 = \frac{\sin^2 x + \sinh^2 y}{\cos^2 x + \sinh^2 y} = \frac{\cosh(2y) - \cos(2x)}{\cosh(2y) + \cos(2x)},
 \]
@@ -463,11 +464,11 @@ For every $\delta > 0$, $e^{2\delta} > e^{-2\delta}$, so the right-hand side of 
 \le \frac{e^{-2\delta} + \alpha_0 e^{2\delta}}{1 + \alpha_0}
 \qquad \forall \delta \ge 0,\; \forall \rho \in [\rho_0, 1).
 \end{equation}
-Consider the nilpotent witness
+Consider the shifted-nilpotent witness
 \[
 A_\rho := \begin{pmatrix} i(H_\rho - \eta) & 2 R_0 \\ 0 & i(H_\rho - \eta) \end{pmatrix},
 \]
-whose numerical range is the closed disk $\overline{D(i(H_\rho - \eta), R_0)}$ with boundary $x(\theta) = R_0\sin\theta$, $y(\theta) = H_\rho - \delta(\theta)$ where $\delta(\theta) := \eta + R_0\cos\theta$ ($\theta \in [-\pi, \pi]$). We have $2 R_0 = \frac{1254}{1000} < \frac{\pi}{2}$ (so $|x(\theta)| \le R_0 < \frac{\pi}{4}$) and $0 < \eta - R_0 = \frac{73}{1000} \le \delta(\theta) \le \eta + R_0 = \frac{1327}{1000} < H_{\rho_0} \approx 2.29756$. By evenness in $\theta$ and \eqref{eq:alpha-mono}, $\overline{W(A_\rho)} \subset \Omega_\rho$ holds uniformly for all $\rho \in [\rho_0, 1)$ provided
+whose numerical range is the closed disk $\cl\bigl(D(i(H_\rho - \eta), R_0)\bigr)$ with boundary $x(\theta) = R_0\sin\theta$, $y(\theta) = H_\rho - \delta(\theta)$ where $\delta(\theta) := \eta + R_0\cos\theta$ ($\theta \in [-\pi, \pi]$). We have $2 R_0 = \frac{1254}{1000} < \frac{\pi}{2}$ (so $|x(\theta)| \le R_0 < \frac{\pi}{4}$) and $0 < \eta - R_0 = \frac{73}{1000} \le \delta(\theta) \le \eta + R_0 = \frac{1327}{1000} < H_{\rho_0} \approx 2.29756$. By evenness in $\theta$ and \eqref{eq:alpha-mono}, $W(A_\rho) \subset \Omega_\rho$ holds uniformly for all $\rho \in [\rho_0, 1)$ provided
 \[
 g(\theta) := \cos(2 R_0 \sin\theta) - \frac{e^{-2 \delta(\theta)} + \alpha_0 e^{2 \delta(\theta)}}{1 + \alpha_0} > 0 \qquad \forall \theta \in [0, \pi].
 \]
@@ -556,10 +557,10 @@ Because $c_\rho = \frac{1 - \rho^2}{2\rho}$ is strictly decreasing in $\rho \in 
 \]
 For every physical point $(s, \alpha) \in (0, \arctan\rho] \times [0, 1)$ with $\rho \in [\rho_0, 1)$, we have $0 \le r(s, \alpha; \rho) < 1$ and $r(s, \alpha; \rho) \le \alpha\, q(s, \alpha; \rho_0)$, so $1 + \sqrt{1 - r(s, \alpha; \rho)^2} \ge 1 + \sqrt{\max(0, 1 - \alpha^2 q(s, \alpha; \rho_0)^2)}$ holds rigorously without exception (even when $\alpha\, q(s, \alpha; \rho_0) \ge 1$, where the denominator bound simply reduces to $1$). Therefore $\psi_{\Omega_\rho}(A) \le \max\bigl(1,\; \widehat{\Psi}_1(s, \alpha; \rho_0)\bigr)$ uniformly for all $\rho \in [\rho_0, 1)$ and all physical $(s, \alpha)$, so certifying $\widehat{\Psi}_1(\cdot, \cdot; \rho_0) < M$ on the $\rho$-independent box $[0, \frac{\pi}{4}] \times [0, 1]$ establishes $\psi_{\Omega_\rho}(A) < M$ uniformly for all $\rho \in [\rho_0, 1)$.
 
-Certificates~3a and~3b in \texttt{verify/verify\_zero\_float.py} verify on $[0, \frac{\pi}{4}] \times [0, 1]$:
+Certificates~3a and~3b in \texttt{verify/verify\_zero\_float.py} cover $[0, \frac{\pi}{4}] \times [0, 1]$ by finitely many accepted boxes whose upper bounds are each strictly below the target threshold (so the supremum over the compact box satisfies $\sup \le \max_{\text{box}} \mathrm{hi}(\text{box}) < M$, giving strict inequalities):
 \begin{itemize}[leftmargin=2em]
-\item For $\rho_0 = \frac{49}{50}$ ($c_{\rho_0} = \frac{99}{4900}$): $\Psi < \frac{1604}{1000}$ ($386$ boxes, accepted box max $1.60398243$), valid for all $\rho \in [\frac{49}{50}, 1)$.
-\item For $\rho_1 = \frac{99}{100}$ ($c_{\rho_1} = \frac{199}{19800}$): $\Psi < \frac{1588}{1000}$ ($342$ boxes, accepted box max $1.58798485$), valid for all $\rho \in [\frac{99}{100}, 1)$.
+\item For $\rho_0 = \frac{49}{50}$ ($c_{\rho_0} = \frac{99}{4900}$): $\widehat{\Psi}_1 < \frac{1604}{1000}$ ($386$ boxes, outward-rounded accepted box max $\le 1.60398244$), valid for all $\rho \in [\frac{49}{50}, 1)$.
+\item For $\rho_1 = \frac{99}{100}$ ($c_{\rho_1} = \frac{199}{19800}$): $\widehat{\Psi}_1 < \frac{1588}{1000}$ ($342$ boxes, outward-rounded accepted box max $\le 1.58798486$), valid for all $\rho \in [\frac{99}{100}, 1)$.
 \end{itemize}
 
 \subsection{Step 4.4: Uniform Real Upper Bound, Branch~2 (Conjugate Eigenvalues)}
@@ -570,7 +571,7 @@ In Branch~2, let $A \in \R^{2 \times 2}$ with $W(A) \subset \Omega_\rho$ have co
 Since $|\lambda_2 - \lambda_1| = 2y = 2\sigma u$ and $r < 1$, we have $t = \frac{s_{\mathrm{off}}}{2y}\, r < \frac{2u}{2\sigma u} = \frac{1}{\sigma} \le \frac{2}{5}$. By Proposition~\ref{prop:2x2-exact}(b), since $r < 1$ and $1 + \sqrt{1 - r^2} > 1$,
 \begin{equation}
 \label{eq:branch2-tail}
-\psi_{\Omega_\rho}(A) = \Psi(r, t) \le \max\!\left(1,\; t + \sqrt{t^2 + 1}\right) < \frac{2}{5} + \sqrt{\frac{4}{25} + 1} = \frac{2 + \sqrt{29}}{5} < \frac{1478}{1000},
+\psi_{\Omega_\rho}(A) = \Psi(r, t) \le \max\!\left(1,\; t + \sqrt{t^2 + 1}\right) < \frac{2}{5} + \sqrt{\frac{4}{25} + 1} = \frac{2 + \sqrt{29}}{5} < 1.47703297 < \frac{1478}{1000},
 \end{equation}
 where the final step is the exact integer inequality $(5 \cdot 1478 - 2000)^2 = 29052100 > 29000000 = 29 \cdot 1000^2$ (verified in Lean~4.36.0 as \texttt{branch2\_tail\_bound}).
 
@@ -611,10 +612,10 @@ and
 \end{equation}
 Because $c_\rho$ decreases with $\rho$, $\tilde{p}(u, \sigma; \rho) \ge \tilde{p}(u, \sigma; \rho_0)$ for every $\rho \in [\rho_0, 1)$, so the right-hand side of \eqref{eq:branch2-final} decreases with $\rho$. Evaluating on the $\rho$-independent compact rectangle $(u, \sigma) \in [0, \frac{\pi}{4}] \times [0, \frac{5}{2}]$ at $\rho_0$ gives a valid upper bound uniformly for all $\rho \in [\rho_0, 1)$.
 
-Certificates~4a and~4b in \texttt{verify/verify\_zero\_float.py} verify on $[0, \frac{\pi}{4}] \times [0, \frac{5}{2}]$:
+Certificates~4a and~4b in \texttt{verify/verify\_zero\_float.py} cover $[0, \frac{\pi}{4}] \times [0, \frac{5}{2}]$ by finitely many accepted boxes (again yielding strict suprema $\sup \le \max_{\text{box}} \mathrm{hi}(\text{box}) < M$):
 \begin{itemize}[leftmargin=2em]
-\item For $\rho_0 = \frac{49}{50}$: $\tilde{p} > 0.047901 > 0$ everywhere and $\Psi < \frac{1621}{1000}$ ($1284$ boxes, accepted box max $1.62099527$), valid for all $\rho \in [\frac{49}{50}, 1)$.
-\item For $\rho_1 = \frac{99}{100}$: $\tilde{p} > 0.073356 > 0$ everywhere and $\Psi < \frac{1605}{1000}$ ($898$ boxes, accepted box max $1.60499312$), valid for all $\rho \in [\frac{99}{100}, 1)$.
+\item For $\rho_0 = \frac{49}{50}$: $\tilde{p} > 0.047901 > 0$ everywhere and $\Psi < \frac{1621}{1000}$ ($1284$ boxes, outward-rounded accepted box max $\le 1.62099528$), valid for all $\rho \in [\frac{49}{50}, 1)$.
+\item For $\rho_1 = \frac{99}{100}$: $\tilde{p} > 0.073356 > 0$ everywhere and $\Psi < \frac{1605}{1000}$ ($898$ boxes, outward-rounded accepted box max $\le 1.60499313$), valid for all $\rho \in [\frac{99}{100}, 1)$.
 \end{itemize}
 Combining Branches~1 and~2 with Steps~4.1 and~4.2 (and Proposition~\ref{prop:2x2-exact}(c)) completes the proof of Theorem~\ref{thm:uniform-sep}, since $1478 < 1604 < 1621 < 1664$ and $1478 < 1588 < 1605 < 1707$.
 
@@ -641,7 +642,7 @@ Using Theorem~\ref{thm:strip-rect}(a) (proved completely independently in Sectio
 \[
 \psi_{\Omega_\rho}(A) \le \frac{1}{\rho}\, C(S_0, 2) < \frac{50}{49}\cdot \frac{158765930}{10^8} < \frac{1621}{1000},
 \]
-a contradiction. (The integer inequality $50 \cdot 158765930 < 49 \cdot 1621 \cdot 10^5$ is verified in Lean~4.36.0; see Section~\ref{sec:verification}.) Finally, suppose $W(A) \subset \overline{\Omega_\rho}$ satisfies $\limsup_{\delta \to 0^+} \psi_{\Omega_\rho}((1 - \delta) A) \ge \frac{1621}{1000}$. Because $A \mapsto (1 - \delta) A$ preserves both $\overline{W(A)} = W(A)$ and $-W(A) = W(A)$ while mapping $W((1 - \delta) A)$ into $\Omega_\rho$, either symmetry would force
+a contradiction. (The integer inequality $50 \cdot 158765930 < 49 \cdot 1621 \cdot 10^5$ is verified in Lean~4.36.0; see Section~\ref{sec:verification}.) Finally, suppose $W(A) \subset \cl(\Omega_\rho)$ satisfies $\limsup_{\delta \to 0^+} \psi_{\Omega_\rho}((1 - \delta) A) \ge \frac{1621}{1000}$. Because $A \mapsto (1 - \delta) A$ preserves both $\overline{W(A)} = W(A)$ and $-W(A) = W(A)$ while mapping $W((1 - \delta) A)$ into $\Omega_\rho$, either symmetry would force
 \[
 \psi_{\Omega_\rho}\bigl((1 - \delta) A\bigr) \le \max\bigl(C_{\R}(\Omega_\rho, 2),\; \rho^{-1} C(S_0, 2)\bigr) < \frac{1621}{1000} - \epsilon_0
 \]
@@ -662,7 +663,7 @@ Let $A \in \C^{2 \times 2}$ satisfy $W(A) \subset S_0$ and let $f \in H^\infty(S
 \[
 \Sigma_{1,\varepsilon} := \Bigl\{ z \in \C : \bigl|c_1 + \re z\bigr| \le \tfrac{\pi}{4} - \varepsilon \Bigr\}
 \]
-(which contains $z = 0$). For every $z \in \Sigma_{1,\varepsilon}$, $\re M_1(z) = \diag(c_1 + \re z, c_2)$ has both eigenvalues in $[-\frac{\pi}{4} + \varepsilon, \frac{\pi}{4} - \varepsilon]$, so $W(M_1(z)) \subset S_0$ and the Schur off-diagonal parameter of $M_1(z)$ satisfies $s_{\mathrm{off}}(z) \le \frac{\pi}{2}$. Moreover, as $|\im z| \to \infty$ inside $\Sigma_{1,\varepsilon}$, $\tr M_1(z) = \tr A + z$ grows linearly while the $(2, 2)$ entry remains fixed, so the eigenvalue separation $|z_2(z) - z_1(z)|$ grows linearly with $|\im z|$ (by Gershgorin's disk theorem, one eigenvalue stays near $c_2 + i b_{22}$ and the other near $c_1 + i b_{11} + z$). Hence $\mu(z) = s_{\mathrm{off}}(z)/|z_2(z) - z_1(z)| \to 0$ uniformly as $|\im z| \to \infty$ in $\Sigma_{1,\varepsilon}$, and Proposition~\ref{prop:2x2-exact}(a) gives
+(which contains $z = 0$). For every $z$ in the slightly wider open strip $\{ z \in \C : |c_1 + \re z| < \frac{\pi}{4} - \frac{\varepsilon}{2} \}$ containing $\Sigma_{1,\varepsilon}$, $\re M_1(z) = \diag(c_1 + \re z, c_2)$ has both eigenvalues in $(-\frac{\pi}{4} + \frac{\varepsilon}{2}, \frac{\pi}{4} - \frac{\varepsilon}{2})$, so $W(M_1(z)) \subset S_0$ and hence $z \mapsto f(M_1(z))$ is holomorphic on an open neighborhood of $\Sigma_{1,\varepsilon}$ by the Riesz-Dunford functional calculus. Because the minor axis length $s_{\mathrm{off}}(z)$ of the elliptical disk $W(M_1(z)) \subset S_0$ cannot exceed the horizontal width $\frac{\pi}{2}$ of $S_0$, we have $s_{\mathrm{off}}(z) \le \frac{\pi}{2}$ for all $z \in \Sigma_{1,\varepsilon}$. Moreover, as $|\im z| \to \infty$ inside $\Sigma_{1,\varepsilon}$, $\tr M_1(z) = \tr A + z$ grows linearly while the $(2, 2)$ entry remains fixed, so the eigenvalue separation $|z_2(z) - z_1(z)|$ grows linearly with $|\im z|$ (by Gershgorin's disk theorem, one eigenvalue stays near $c_2 + i b_{22}$ and the other near $c_1 + i b_{11} + z$). Hence $\mu(z) = s_{\mathrm{off}}(z)/|z_2(z) - z_1(z)| \to 0$ uniformly as $|\im z| \to \infty$ in $\Sigma_{1,\varepsilon}$, and Proposition~\ref{prop:2x2-exact}(a) gives
 \[
 \limsup_{|\im z| \to \infty,\; z \in \Sigma_{1,\varepsilon}} \|f(M_1(z))\|
 \le \limsup_{|\im z| \to \infty,\; z \in \Sigma_{1,\varepsilon}} \psi_{S_0}\bigl(M_1(z)\bigr) \le 1.
@@ -682,9 +683,9 @@ Noting $1 + \mu_{\max}^2 = \frac{c_0^2 + 4y^2}{b^2 + 4y^2}$, Proposition~\ref{pr
 \begin{equation}
 \label{eq:strip-2d}
 \Psi_{S_0}(b, y) := \frac{\sqrt{\sinh^2(2y) + \sin^2 b}}{\cosh(2y) + \cos b} \cdot \frac{\sqrt{c_0^2 - b^2} + \sqrt{c_0^2 + 4 y^2}}{\sqrt{b^2 + 4 y^2}},
-\qquad c_0 = \frac{\pi}{2}.
+\qquad c_0 = \frac{\pi}{2},
 \end{equation}
-At $b = 0$, the eigenvalues are $\pm i y$, realized (up to $\varepsilon \to 0^+$ contraction) by the real matrix $A_{\R} = \begin{psmallmatrix} 0 & \beta + \pi/4 \\ \pi/4 - \beta & 0 \end{psmallmatrix} \in \R^{2 \times 2}$ with $\beta = \sqrt{y^2 + (\pi/4)^2}$ (whose real part has eigenvalues $\pm\frac{\pi}{4}$), and \eqref{eq:strip-2d} reduces to
+extended continuously to the confluent point $(0, 0)$ by $\Psi_{S_0}(0, 0) := \frac{\pi}{2}$. At $b = 0$, the eigenvalues are $\pm i y$, realized (up to $\varepsilon \to 0^+$ contraction) by the real matrix $A_{\R} = \begin{psmallmatrix} 0 & \beta + \pi/4 \\ \pi/4 - \beta & 0 \end{psmallmatrix} \in \R^{2 \times 2}$ with $\beta = \sqrt{y^2 + (\pi/4)^2}$ (whose real part has eigenvalues $\pm\frac{\pi}{4}$), and \eqref{eq:strip-2d} reduces to
 \[
 \Psi_{S_0}(0, y)
 = \frac{\sinh(2y)}{2y(\cosh(2y) + 1)}\left(\frac{\pi}{2} + \sqrt{\left(\frac{\pi}{2}\right)^2 + 4y^2}\right)
@@ -712,7 +713,7 @@ L(b, \tau) := \frac{\sin b\cosh\tau}{\sinh^2\tau + \sin^2 b} - \frac{b}{b^2 + \t
 \end{equation}
 
 \emph{Subcase A: $\tau \ge \frac{33}{10}$.}
-At $\tau_0 = \frac{33}{10}$, $\frac{\sinh^2\tau_0}{\cosh\tau_0} = \cosh\tau_0 - \operatorname{sech}\tau_0 > 13.49 > \frac{\pi^2}{4} + \tau_0^2 = c_0^2 + \tau_0^2$ (checked explicitly by exact rational arithmetic in Certificate~5a, and verifiable by hand from $e^{3.3} > 27.1$). Moreover, for all $\tau \ge \frac{33}{10}$, since $\sinh\tau > \tau + \frac{\tau^3}{6} > 2\tau$ (as $\tau^2 > 6$), we have
+At $\tau_0 = \frac{33}{10}$, $\frac{\sinh^2\tau_0}{\cosh\tau_0} = \cosh\tau_0 - \operatorname{sech}\tau_0 > 13.47 > \frac{\pi^2}{4} + \tau_0^2 = c_0^2 + \tau_0^2$ (checked explicitly by exact rational arithmetic in Certificate~5a, and verifiable by hand from $e^{3.3} > 27.1$, which yields $\cosh\tau_0 - \operatorname{sech}\tau_0 > \frac{27.1 + 1/27.1}{2} - \frac{2}{27.1} > 13.476$). Moreover, for all $\tau \ge \frac{33}{10}$, since $\sinh\tau > \tau + \frac{\tau^3}{6} > 2\tau$ (as $\tau^2 > 6$), we have
 \[
 \frac{d}{d\tau}\bigl(\cosh\tau - \operatorname{sech}\tau - \tau^2\bigr)
 = \sinh\tau\,(1 + \operatorname{sech}^2\tau) - 2\tau > 0,
@@ -804,9 +805,9 @@ f_L(z) := \frac{h_L(z) - i\sinh(\pi/2)}{h_L(z) + i\sinh(\pi/2)}
 \]
 For any $z = x + i y \in H_L$, writing $\delta_y := L + 1 - y > 0$ gives $\im h_L(z) = \cos(\frac{\pi x}{2})\sinh(\frac{\pi\delta_y}{2}) > 0$. Because $h_L(H_L)$ lies in the open upper half-plane and $\sinh(\pi/2) > 0$, we have $|f_L(z)| < 1$ on $R_L \subset H_L$, so $\|f_L\|_{H^\infty(R_L)} \le 1$.
 
-At $z_0 = i L$ ($x = 0$, $\delta_y = 1$), $h_L(i L) = i\sinh(\pi/2)$ and $h_L'(i L) = -\frac{\pi}{2}\cosh(\pi/2)$, whence $f_L(i L) = 0$ and $f_L'(i L) = \frac{h_L'(i L)}{2 i \sinh(\pi/2)} = \frac{i\pi}{4\tanh(\pi/2)}$. For every $\delta \in (0, 1)$, the nilpotent matrix $A_{L,\delta} := \begin{psmallmatrix} i L & 2(1 - \delta) \\ 0 & i L \end{psmallmatrix}$ has $W(A_{L,\delta}) = \overline{D(i L, 1 - \delta)} \subset R_L$ and $\|f_L(A_{L,\delta})\| = (1 - \delta)\frac{\pi}{2\tanh(\pi/2)}$. Letting $\delta \to 0^+$ and applying Proposition~\ref{prop:2x2-exact}(c) proves \eqref{eq:rect-lb}.
+At $z_0 = i L$ ($x = 0$, $\delta_y = 1$), $h_L(i L) = i\sinh(\pi/2)$ and $h_L'(i L) = -\frac{\pi}{2}\cosh(\pi/2)$, whence $f_L(i L) = 0$ and $f_L'(i L) = \frac{h_L'(i L)}{2 i \sinh(\pi/2)} = \frac{i\pi}{4\tanh(\pi/2)}$. For every $\delta \in (0, 1)$, the shifted-nilpotent matrix $A_{L,\delta} := \begin{psmallmatrix} i L & 2(1 - \delta) \\ 0 & i L \end{psmallmatrix}$ has $W(A_{L,\delta}) = \cl\bigl(D(i L, 1 - \delta)\bigr) \subset R_L$ and $\|f_L(A_{L,\delta})\| = (1 - \delta)\frac{\pi}{2\tanh(\pi/2)}$. Letting $\delta \to 0^+$ and applying Proposition~\ref{prop:2x2-exact}(c) proves \eqref{eq:rect-lb}.
 
-\medskip\noindent\emph{Step 2: Exact limit \eqref{eq:rect-lim} via Schwarz reflection and Poincar\'e metric distortion.}
+\medskip\noindent\emph{Step 2: Quantitative real upper bound and exact limit \eqref{eq:rect-lim} via intrinsic hyperbolic balls.}
 By scale invariance of $C_{\R}(\cdot, 2)$, replace $R_L$ by the rescaled rectangle
 \[
 \widetilde{R}_L := \frac{\pi}{4} R_L = \left(-\frac{\pi}{4}, \frac{\pi}{4}\right) \times (-Y_L, Y_L) \subset S_0,
@@ -814,73 +815,62 @@ By scale invariance of $C_{\R}(\cdot, 2)$, replace $R_L$ by the rescaled rectang
 \]
 For any fixed $A \in \R^{2 \times 2}$ with $W(A) \subset S_0$, we have $W(A) \subset \widetilde{R}_L$ for large $L$ and $\psi_{\widetilde{R}_L}(A) \ge \psi_{S_0}(A)$ by $\widetilde{R}_L \subset S_0$, giving $\liminf_{L \to \infty} C_{\R}(\widetilde{R}_L, 2) \ge C_{\R}(S_0, 2) = C(S_0, 2)$.
 
-For the reverse inequality, let $A \in \R^{2 \times 2}$ satisfy $W(A) \subset \widetilde{R}_L \subset S_0$. Then $s_{\mathrm{off}} \le \frac{\pi}{2}$. If $A$ has conjugate eigenvalues $x \pm i y$ with $y \ge \frac{5}{2}$, then $\mu = s_{\mathrm{off}}/(2y) \le \frac{\pi}{10}$, so \eqref{eq:poincare-form} gives $\psi_{\widetilde{R}_L}(A) \le \frac{\pi}{10} + \sqrt{1 + (\pi/10)^2} < \frac{1364}{1000} < C(S_0, 2)$.
+For the reverse bound, assume $Y_L > \frac{5}{2}$ (which holds for every $L \ge 3$) and let $A \in \R^{2 \times 2}$ satisfy $W(A) \subset \widetilde{R}_L \subset S_0$. Then $s_{\mathrm{off}} \le \frac{\pi}{2}$. If $A$ has conjugate eigenvalues $x \pm i y$ with $y \ge \frac{5}{2}$, then $\mu = s_{\mathrm{off}}/(2y) \le \frac{\pi}{10}$, so \eqref{eq:poincare-form} gives $\psi_{\widetilde{R}_L}(A) \le \frac{\pi}{10} + \sqrt{1 + (\pi/10)^2} < \frac{1364}{1000} < C(S_0, 2)$.
 
-Suppose now that both eigenvalues $z_1, z_2$ of $A$ lie in $K_0 := (-\frac{\pi}{4}, \frac{\pi}{4}) \times [-\frac{5}{2}, \frac{5}{2}]$. Consider the conformal map $g_L := \varphi_{\widetilde{R}_L} \circ \arctan$ from $U_L := \tan(\widetilde{R}_L) \subset \D$ onto $\D$, normalized by $g_L(0) = 0$ and $g_L'(0) > 0$. Because $\tan \colon S_0 \to \D$ is a biholomorphism, $\D \setminus U_L = \tan\bigl(\{ z = x + i y \in S_0 : |y| \ge Y_L \}\bigr)$. For every $z = x + i y \in S_0$ with $|y| \ge Y_L$, since $\cos(2x) \in (0, 1]$, we have
+Suppose now that both eigenvalues $z_1, z_2$ of $A$ lie in the central band $K_0 := \{ z \in S_0 : |\im z| \le \frac{5}{2} \}$. Using the conformal map $\varphi_{S_0}(z) = \tan(z)$ from $S_0$ onto $\D$, the hyperbolic metric density of $S_0$ in the convention of Proposition~\ref{prop:2x2-exact}(a) is
 \[
-|\im\tan(x + i y)| = \frac{\sinh(2|y|)}{\cos(2x) + \cosh(2|y|)} \ge \frac{\sinh(2|y|)}{1 + \cosh(2|y|)} = \tanh(|y|) \ge \tanh(Y_L).
+\lambda_{S_0}(x + i y) = \frac{|\sec^2(x + i y)|}{1 - |\tan(x + i y)|^2} = \frac{1}{\cos(2x)} \ge 1 \qquad \forall x + i y \in S_0.
 \]
-Therefore $\D \setminus U_L \subset \{ w \in \D : |\im w| \ge \tanh(Y_L) \}$, which directly proves the slab inclusion
+Consequently, every piecewise-linear path $\gamma$ in $S_0$ from $z_0 \in K_0$ to $w \in S_0$ has hyperbolic length $\int_\gamma \lambda_{S_0}(\zeta)\,|d\zeta| \ge \int_\gamma |d\zeta| \ge |\im w - \im z_0|$, so $d_{S_0}(z_0, w) \ge |\im w - \im z_0|$. Thus every point $w$ in the open intrinsic hyperbolic ball $B_L(z_0)$ of radius $Y_L - \frac{5}{2}$ centered at $z_0$ in $S_0$ satisfies $|\im w| \le |\im z_0| + d_{S_0}(z_0, w) < Y_L$, so $B_L(z_0) \subset \widetilde{R}_L$.
+
+Set $T_L := \tanh(Y_L - \frac{5}{2}) \in (0, 1)$. A conformal map $\varphi_{z_0} \colon S_0 \to \D$ with $\varphi_{z_0}(z_0) = 0$ maps $B_L(z_0)$ onto the Euclidean disk $T_L\D$, so $T_L^{-1}\varphi_{z_0}$ maps $B_L(z_0)$ conformally onto $\D$, giving $\lambda_{B_L(z_0)}(z_0) = T_L^{-1}\lambda_{S_0}(z_0)$. By domain monotonicity of the Poincar\'e metric (Schwarz-Pick lemma) applied to $B_L(z_0) \subset \widetilde{R}_L \subset S_0$,
+\[
+\lambda_{S_0}(z_0) \le \lambda_{\widetilde{R}_L}(z_0) \le T_L^{-1}\lambda_{S_0}(z_0) \qquad \forall z_0 \in K_0.
+\]
+For any $z_1, z_2 \in K_0$ and any piecewise-linear path $\gamma(t) = x(t) + i y(t)$ in $S_0$ from $z_1$ to $z_2$, its vertical clipping $\tilde{\gamma}(t) := x(t) + i\max(-\frac{5}{2}, \min(\frac{5}{2}, y(t)))$ is a piecewise-linear path in $K_0 \subset \widetilde{R}_L$ joining $z_1$ to $z_2$ with $\re\tilde{\gamma}(t) = \re\gamma(t)$ (hence $\lambda_{S_0}(\tilde{\gamma}(t)) = \lambda_{S_0}(\gamma(t))$) and $|\tilde{\gamma}'(t)| \le |\gamma'(t)|$ on every segment. Therefore
+\[
+d_{\widetilde{R}_L}(z_1, z_2)
+\le \int_{\tilde{\gamma}} \lambda_{\widetilde{R}_L}(\zeta)\,|d\zeta|
+\le T_L^{-1} \int_{\tilde{\gamma}} \lambda_{S_0}(\zeta)\,|d\zeta|
+\le T_L^{-1} \int_{\gamma} \lambda_{S_0}(\zeta)\,|d\zeta|.
+\]
+Taking the infimum over all piecewise-linear paths $\gamma$ in $S_0$ from $z_1$ to $z_2$ yields $d_{\widetilde{R}_L}(z_1, z_2) \le T_L^{-1} d_{S_0}(z_1, z_2)$. By concavity of $\tanh$ on $[0, \infty)$ with $\tanh(0) = 0$, $\tanh(T_L^{-1} u) \le T_L^{-1}\tanh(u)$ for all $u \ge 0$, so Proposition~\ref{prop:2x2-exact}(a) gives $\psi_{\widetilde{R}_L}(A) \le T_L^{-1}\psi_{S_0}(A) \le T_L^{-1} C(S_0, 2)$ in both the distinct and confluent eigenvalue cases. Combining with the tail $y \ge \frac{5}{2}$ yields the explicit quantitative bound
 \begin{equation}
-\label{eq:UL-slab}
-\bigl\{ w \in \D : |\im w| < \tanh(Y_L) \bigr\} \subset U_L.
+\label{eq:rect-quant-ub}
+C_{\R}(R_L, 2) = C_{\R}(\widetilde{R}_L, 2)
+\le \max\!\left(\frac{\pi}{10} + \sqrt{1 + \frac{\pi^2}{100}},\; \frac{C(S_0, 2)}{\tanh\bigl(Y_L - \frac{5}{2}\bigr)}\right)
+\qquad \forall Y_L > \frac{5}{2}.
 \end{equation}
-On $\overline{K_0}$, since $\cos(2x) \ge 0$ for $|x| \le \frac{\pi}{4}$, we have $|\im\tan(x + i y)| = \frac{|\sinh(2y)|}{\cos(2x) + \cosh(2y)} \le |\tanh(2y)| \le \tanh(5) < 1$. Choose angles $0 < \theta_1 < \theta_3 < \theta_2 < \frac{\pi}{2}$ such that $\tan(\theta_1/2) > \tanh(5)$, and let $E' \subset \overline{\D} \setminus \{\pm i\}$ be the compact hyperbolically convex lens bounded by the two hyperbolic geodesics of $\D$ joining $\pm e^{\pm i\theta_1}$. The upper geodesic intersects the imaginary axis at its lowest point $i\tan(\theta_1/2)$ and attains its maximum imaginary part $\sin\theta_1$ on $\partial\D$; therefore
-\[
-E := \tan(\overline{K_0}) \subset \bigl\{ w \in \overline{\D} : |\im w| \le \tanh(5) \bigr\} \subset E',
-\qquad \sup_{w \in E'} |\im w| = \sin\theta_1 < \sin\theta_2.
-\]
-Choose $L_1 > 0$ so that $\tanh(Y_{L_1}) > \sin\theta_2$. Then for every $L \ge L_1$, \eqref{eq:UL-slab} implies both $E' \cap \D \subset U_L$ and that the circular sectors $V_+ := \{ r e^{i\theta} : \frac{1}{2} < r < 1,\; |\theta| < \theta_2 \}$ and $V_- := -V_+$ lie inside $U_L$, with their boundary arcs $\Gamma_\pm := \{ \pm e^{i\theta} : |\theta| < \theta_2 \} \subset \partial U_L \cap \partial\D$.
+Letting $L \to \infty$ gives $T_L \to 1$ and $\limsup_{L \to \infty} C_{\R}(R_L, 2) \le C(S_0, 2)$, proving \eqref{eq:rect-lim}.
 
-Since $U_L \uparrow \D$ as $L \to \infty$, Carath\'eodory's kernel theorem~\cite[Chapter~1]{Pommerenke1992} gives $g_L \to \operatorname{id}$ uniformly on compact subsets of $\D$. In particular, there exists $L_2 \ge L_1$ such that $|g_L(w)| \ge \frac{1}{4}$ for all $|w| = \frac{1}{2}$ and all $L \ge L_2$. Because $g_L$ is nonzero on $U_L \setminus \frac{1}{2}\overline{\D}$ and satisfies $|g_L| \to 1$ along $\partial U_L$, the minimum modulus principle on $U_L \setminus \frac{1}{2}\overline{\D}$ implies $|g_L(w)| \ge \frac{1}{4}$ everywhere on $U_L \setminus \frac{1}{2}\overline{\D}$. By the Schwarz reflection principle for conformal maps~\cite[Chapter~2]{Pommerenke1992} across $\Gamma_\pm$, each $g_L$ ($L \ge L_2$) extends holomorphically to the fixed open domain
-\[
-V := \D \cup \Gamma_+ \cup \Gamma_- \cup V_+^* \cup V_-^* \supset E',
-\qquad V_\pm^* := \{ 1/\bar{w} : w \in V_\pm \},
-\]
-via $g_L(w) = 1 / \overline{g_L(1/\bar{w})}$ on $V_\pm^*$, and satisfies the uniform bound $|g_L(w)| \le 4$ on $V$. By Montel's theorem and uniqueness of the limit $\operatorname{id}$ on $\D$, $g_L \to \operatorname{id}$ uniformly with all derivatives on every compact subset of $V$ (in particular on $E'$).
-
-We now split $E' \cap \D$ into two subsets using the intermediate angle $\theta_3 \in (\theta_1, \theta_2)$:
-\begin{itemize}[leftmargin=2em]
-\item \emph{Sectorial collar} $S_{\mathrm{arc}} := \{ r e^{i\theta} \in E' \cap \D : r \ge \frac{1}{2},\; |\theta| \le \theta_3 \text{ or } |\pi - \theta| \le \theta_3 \}$. For every $w = r\zeta \in S_{\mathrm{arc}}$, the radial projection $\zeta = w/|w|$ lies in the compact subarc $\Gamma^{\theta_3} := \{ \pm e^{i\theta} : |\theta| \le \theta_3 \} \subset \Gamma_+ \cup \Gamma_- \subset V \cap \partial\D$, where $|g_L(\zeta)| = 1$ holds identically. Setting $\eta_L(\zeta, \xi) := 1 - |g_L(\xi\zeta)|^2$ (so $\eta_L(\zeta, 1) = 0$), Taylor's theorem gives
-\[
-\frac{1 - |g_L(w)|^2}{1 - |w|^2} = \frac{1}{1 + r} \int_0^1 \bigl(-\partial_\xi\eta_L\bigl(\zeta, r + \vartheta(1 - r)\bigr)\bigr)\, d\vartheta \longrightarrow 1
-\]
-uniformly on $S_{\mathrm{arc}}$ as $L \to \infty$, because $g_L \to \operatorname{id}$ in $C^1$ on the compact set $\{ \xi\zeta : \frac{1}{2} \le \xi \le 1,\; \zeta \in \Gamma^{\theta_3} \} \subset V$.
-\item \emph{Interior remainder} $K_{\mathrm{int}} := (E' \cap \D) \setminus S_{\mathrm{arc}}$. Because $E' \cap \partial\D = \{ \pm e^{i\theta} : |\theta| \le \theta_1 \}$ lies strictly inside the open angular sector $\{ |\theta| < \theta_3 \text{ or } |\pi - \theta| < \theta_3 \}$, the closure $\overline{K_{\mathrm{int}}}$ is a compact subset of the open disk $\D$ (so $\sup_{w \in K_{\mathrm{int}}} |w| < 1$). Uniform convergence $g_L \to \operatorname{id}$ and $g_L' \to 1$ on $\overline{K_{\mathrm{int}}} \subset \D$ therefore implies $\frac{|g_L'(w)|(1 - |w|^2)}{1 - |g_L(w)|^2} \to 1$ uniformly on $K_{\mathrm{int}}$.
-\end{itemize}
-Combining $S_{\mathrm{arc}}$ and $K_{\mathrm{int}}$ gives
-\[
-\sup_{w \in E' \cap \D} \frac{\lambda_{U_L}(w)}{\lambda_{\D}(w)}
-= \sup_{w \in E' \cap \D} \frac{|g_L'(w)|(1 - |w|^2)}{1 - |g_L(w)|^2}
-\le 1 + \epsilon_L,
-\qquad \lim_{L \to \infty} \epsilon_L = 0.
-\]
-For any $w_1, w_2 \in E \cap \D$, the $\D$-geodesic $\gamma$ joining $w_1$ and $w_2$ remains in the hyperbolically convex lens $E' \cap \D$, so integrating along $\gamma$ gives $d_{\widetilde{R}_L}(z_1, z_2) = d_{U_L}(w_1, w_2) \le (1 + \epsilon_L)\, d_{S_0}(z_1, z_2)$ (and $\lambda_{\widetilde{R}_L}(z_0) \le (1 + \epsilon_L)\lambda_{S_0}(z_0)$ when $z_1 = z_2 = z_0$). By concavity of $\tanh$ on $[0, \infty)$ with $\tanh(0) = 0$, $\tanh((1 + \epsilon_L) u) \le (1 + \epsilon_L)\tanh(u)$ for all $u \ge 0$, so \eqref{eq:poincare-form} gives $\psi_{\widetilde{R}_L}(A) \le (1 + \epsilon_L)\psi_{S_0}(A) \le (1 + \epsilon_L) C(S_0, 2)$ uniformly over all $A \in \R^{2 \times 2}$ with $W(A) \subset \widetilde{R}_L$ and eigenvalues in $K_0$. Hence $\limsup_{L \to \infty} C_{\R}(\widetilde{R}_L, 2) \le C(S_0, 2)$, proving \eqref{eq:rect-lim}.
-
-\medskip\noindent\emph{Step 3: Computer-free numerical separation.}
+\medskip\noindent\emph{Step 3: Computer-free numerical separation for every $L \ge 8$.}
 Using $e < 2.72$ (so $e^3 < 20.13$, $e^{0.15} < 1.17$, $e^\pi < e^{3.15} < 23.6 < 25$) and $\pi > 3.14$, we have $\tanh(\pi/2) = \frac{e^\pi - 1}{e^\pi + 1} < \frac{12}{13}$, whence
 \[
-\frac{\pi}{2\tanh(\pi/2)} > \frac{3.14}{2}\cdot\frac{13}{12} = \frac{40.82}{24} > 1.70.
+\frac{\pi}{2\tanh(\pi/2)} > \frac{3.14}{2}\cdot\frac{13}{12} = \frac{40.82}{24} > 1.7008.
 \]
 On the other hand, using the Maclaurin series $\sinhc(u) = \sum_{k=0}^\infty \frac{u^{2k}}{(2k+1)!}$ with elementary geometric remainder:
 \begin{itemize}[leftmargin=2em]
 \item At $y = 0.58$ ($u = 1.16$): the first four terms sum to $1 + \frac{1.16^2}{6} + \frac{1.16^4}{120} + \frac{1.16^6}{5040} < 1.23985$, and the remainder is bounded by $\frac{1.16^8}{9!\,(1 - 1.16^2/110)} < 0.00002$, so $\sinhc(1.16) < 1.2399$ and $\sinhc(1.16)^2 < 1.5374 < 1.545 < 1 + (0.58/0.7855)^2 < 1 + (4\cdot 0.58/\pi)^2$ (using $\pi < 3.142$), proving $Q(0.58) < 0$.
 \item At $y = 0.63$ ($u = 1.26$): truncating the positive series at four terms gives $\sinhc(1.26) > 1 + \frac{1.26^2}{6} + \frac{1.26^4}{120} + \frac{1.26^6}{5040} > 1.2863$, so $\sinhc(1.26)^2 > 1.6545 > 1.644 > 1 + (0.63/0.7853)^2 > 1 + (4\cdot 0.63/\pi)^2$ (using $\pi > 3.1412$), proving $Q(0.63) > 0$.
 \end{itemize}
-Hence $y_* \in (0.58, 0.63)$. Since $e^{1.26} < 3.53$ gives $\tanh(0.63) = \frac{e^{1.26} - 1}{e^{1.26} + 1} < \frac{2.53}{4.53} < 0.559$ and $\frac{\pi}{4\cdot 0.58} < \frac{0.7855}{0.58} < 1.3544$ gives $\sqrt{1 + 1.3544^2} < 1.6836$, monotonicity of $\tanh(y)$ and $u + \sqrt{1 + u^2}$ yields
+Hence $y_* \in (0.58, 0.63)$. From $e^{0.26} < 1 + 0.26 + \frac{0.26^2}{2} + \frac{0.26^3}{6} + \frac{0.26^4}{24(1 - 0.26/5)} < 1.297$ and $e < 2.72$, we obtain $e^{1.26} = e\cdot e^{0.26} < 2.72 \cdot 1.297 = 3.52784 < 3.53$, so $\tanh(0.63) = \frac{e^{1.26} - 1}{e^{1.26} + 1} < \frac{2.53}{4.53} < 0.559$. Combining with $\frac{\pi}{4\cdot 0.58} < \frac{0.7855}{0.58} < 1.3544$ and $\sqrt{1 + 1.3544^2} < 1.6836$, monotonicity of $\tanh(y)$ and $u + \sqrt{1 + u^2}$ yields
 \[
-C(S_0, 2) = F_0(y_*) < 0.559 \cdot (1.3544 + 1.6836) = 1.698242 < 1.699 < 1.70 < \frac{\pi}{2\tanh(\pi/2)}.
+C(S_0, 2) = F_0(y_*) < 0.559 \cdot (1.3544 + 1.6836) = 1.698242 < 1.6983.
 \]
-Thus $C_{\R}(R_L, 2) < C(R_L, 2)$ for all sufficiently large $L$ without any computer assistance.
+Finally, for every $L \ge 8$, we have $Y_L = \frac{\pi}{4}(L + 1) \ge \frac{9\pi}{4} > 7$, so $Y_L - \frac{5}{2} > \frac{9}{2}$. Since $e > 2.7$ gives $e^9 > (2.7)^9 = (19.683)^3 > (19.6)^3 = 7529.536 > 3999$, we have $T_L > \tanh(\frac{9}{2}) = 1 - \frac{2}{e^9 + 1} > \frac{1999}{2000}$. Substituting into \eqref{eq:rect-quant-ub} (and noting $\frac{\pi}{10} + \sqrt{1 + (\pi/10)^2} < 1.365 < 1.6992$) yields
+\[
+C_{\R}(R_L, 2) < \frac{2000}{1999}\cdot 1.6983 < 1.6992 < 1.7008 < \frac{\pi}{2\tanh(\pi/2)} \le C(R_L, 2)
+\]
+for every $L \ge 8$, completely without computer assistance.
 \end{proof}
 
 \section{Positive Symmetry Regimes, Empirical Transition, and Open Questions}
 \label{sec:positive}
 
 \begin{proof}[Proof of Proposition~\ref{prop:positive}]
-\textup{(i)} For the unit disk $\Omega = \D$, Okubo and Ando~\cite{OkuboAndo1975} proved $C(\D) = C_{cb}(\D) = 2$. For every $d \ge 2$, the real nilpotent matrix $A_d := \begin{psmallmatrix} 0 & 2 \\ 0 & 0 \end{psmallmatrix} \oplus 0_{d-2} \in \R^{d \times d}$ has $W(A_d) = \overline{\D}$ and $\|f(A_d)\| = 2$ for $f(z) = z$. Invoking Remark~\ref{rem:closure} gives $2 \le C_{\R}(\D, d) \le C_{\R, cb}(\D, d) \le C_{cb}(\D, d) \le 2$.
+\textup{(i)} For the unit disk $\Omega = \D$, Okubo and Ando~\cite{OkuboAndo1975} proved $C(\D) = C_{cb}(\D) = 2$. For every $d \ge 2$, the real nilpotent matrix $A_d := \begin{psmallmatrix} 0 & 2 \\ 0 & 0 \end{psmallmatrix} \oplus 0_{d-2} \in \R^{d \times d}$ has $W(A_d) = \cl(\D)$ and $\|f(A_d)\| = 2$ for $f(z) = z$. Invoking Remark~\ref{rem:closure} gives $2 \le C_{\R}(\D, d) \le C_{\R, cb}(\D, d) \le C_{cb}(\D, d) \le 2$.
 
-\textup{(ii)} For the right-angle sector $S_{\pi/4} = \{ z \ne 0 : |\arg z| < \frac{\pi}{4} \}$ with Riemann map $\varphi(z) = (z^2 - 1)/(z^2 + 1)$, Crouzeix~\cite[Theorem~4.2]{Crouzeix2004} proved $C(S_{\pi/4}, 2) = \sqrt{2}$ (see also~\cite[Section~4]{Crouzeix2016}). The real nilpotent matrix $A = \begin{psmallmatrix} 1 & \sqrt{2} \\ 0 & 1 \end{psmallmatrix} \in \R^{2 \times 2}$ has $W(A) = \overline{D(1, 1/\sqrt{2})} \subset \overline{S_{\pi/4}}$ and satisfies $\varphi(1) = 0$, $\varphi'(1) = 1$, hence $\|\varphi(A)\| = \sqrt{2}$. By Remark~\ref{rem:closure}, $\sqrt{2} \le C_{\R}(S_{\pi/4}, 2) \le C(S_{\pi/4}, 2) = \sqrt{2}$.
+\textup{(ii)} For the right-angle sector $S_{\pi/4} = \{ z \ne 0 : |\arg z| < \frac{\pi}{4} \}$ with Riemann map $\varphi(z) = (z^2 - 1)/(z^2 + 1)$, Crouzeix~\cite[Theorem~4.2]{Crouzeix2004} proved $C(S_{\pi/4}, 2) = \sqrt{2}$ (see also~\cite[Section~4]{Crouzeix2016}). The real shifted-nilpotent matrix $A = \begin{psmallmatrix} 1 & \sqrt{2} \\ 0 & 1 \end{psmallmatrix} \in \R^{2 \times 2}$ has $W(A) = \cl\bigl(D(1, 1/\sqrt{2})\bigr) \subset \cl(S_{\pi/4})$ and satisfies $\varphi(1) = 0$, $\varphi'(1) = 1$, hence $\|\varphi(A)\| = \sqrt{2}$. By Remark~\ref{rem:closure}, $\sqrt{2} \le C_{\R}(S_{\pi/4}, 2) \le C(S_{\pi/4}, 2) = \sqrt{2}$.
 
 \textup{(iii)} For the infinite strip $S_0$, Theorem~\ref{thm:strip-rect}(a) shows that $C(S_0, 2) = F_0(y_*)$ is attained in the closure by the real matrix $A_{\R} = \begin{psmallmatrix} 0 & \beta_* + \pi/4 \\ \pi/4 - \beta_* & 0 \end{psmallmatrix} \in \R^{2 \times 2}$ with $\beta_* = \sqrt{y_*^2 + (\pi/4)^2}$.
 \end{proof}
@@ -941,7 +931,7 @@ Every transcendental kernel enforces an explicit assertion $|y| < 1$ on the redu
 \end{itemize}
 
 \paragraph{Box-level enclosure strategy in Certificates 3 and 4.}
-Adaptive branch-and-bound subdivides a box only until its rigorous upper bound drops strictly below the target threshold $M$ (which is why the reported maximum accepted box upper bound lies just below $M$, e.g.\ $1.62099527 < 1.621$, even though the true global maximum on the relaxed box is near $1.62024$).
+Adaptive branch-and-bound subdivides a box only until its rigorous upper bound drops strictly below the target threshold $M$ (which is why the reported outward-rounded maximum accepted box upper bound lies just below $M$, e.g.\ $\le 1.62099528 < 1.621$, even though the true global maximum on the relaxed box is near $1.62024$, leaving a slack of approximately $7.6 \times 10^{-4}$ below $1.621$, while Certificate~1 has minimum boundary margin approximately $1.6 \times 10^{-3}$).
 \begin{itemize}[leftmargin=2em]
 \item \emph{Branch~1 (Certificates~3a and~3b):} On a box $[s_{\mathrm{lo}}, s_{\mathrm{hi}}] \times [\alpha_{\mathrm{lo}}, \alpha_{\mathrm{hi}}] \subset [0, \frac{\pi}{4}] \times [0, 1]$, monotonic interval enclosures of $\sinc(2s)$, $\sinc(2\alpha s)$, $\sinc(s(1+\alpha))$, and $\sinc(s(1-\alpha))$ enclose $D$ in \eqref{eq:branch1-D} (subdividing if $D_{\mathrm{lo}} \le 0$). Then $q = \sinc(2\alpha s)/D$ has upper bound $q_{\mathrm{hi}}$ and $r = \alpha q \le \alpha_{\mathrm{hi}} q_{\mathrm{hi}} =: r_{\mathrm{hi}}$. The numerator of \eqref{eq:branch1-psi} is bounded above by $q_{\mathrm{hi}}\bigl(1 + \sqrt{1 - \alpha_{\mathrm{lo}}^2}\bigr)$; the denominator is bounded below by $1 + \sqrt{1 - r_{\mathrm{hi}}^2}$ when $r_{\mathrm{hi}} < 1$, and by $1$ when $r_{\mathrm{hi}} \ge 1$ (valid because every physical matrix satisfies $r \in [0, 1)$).
 \item \emph{Branch~2 (Certificates~4a and~4b):} On a box $[u_{\mathrm{lo}}, u_{\mathrm{hi}}] \times [\sigma_{\mathrm{lo}}, \sigma_{\mathrm{hi}}] \subset [0, \frac{\pi}{4}] \times [0, \frac{5}{2}]$, monotonic enclosures of $\sinc(2u)$, $\sinc(u)$, $\sinhc(\sigma u)$, and $\sinhc(2\sigma u)$ enclose the numerator and denominator of $\tilde{p}$ in \eqref{eq:branch2-p} (subdividing if $\tilde{p}_{\mathrm{lo}} \le 0$). Because \eqref{eq:branch2-final} is strictly decreasing in $\tilde{p}$, the box upper bound is $\bigl(1 + \sqrt{1 + \sigma_{\mathrm{hi}}^2}\bigr) / \bigl(\tilde{p}_{\mathrm{lo}} + \sqrt{\tilde{p}_{\mathrm{lo}}^2 + \sigma_{\mathrm{lo}}^2}\bigr)$.
@@ -954,7 +944,7 @@ Adaptive branch-and-bound subdivides a box only until its rigorous upper bound d
   {\raggedright\small
   \begin{itemize}[leftmargin=1.5em]
   \item universal block realification over an arbitrary non-commutative associative ring (covering $M_d(\R)$ for all $d \ge 1$): \texttt{realification\_unitary} and \texttt{realification\_block\_diagonalization};
-  \item a verified zero-axiom multivariate polynomial reflection engine over arbitrary commutative rings, proving \texttt{schur\_contraction\_rank\_one}, \texttt{det\_P\_perfect\_square}, \texttt{det\_P\_equals\_v\_sq}, \texttt{trace\_P\_factorization}, \texttt{psi\_reciprocal\_sum}, \texttt{hyperbolic\_midpoint\_mobius}, \texttt{lower\_bound\_operator\_norm}, \texttt{real\_blaschke\_midpoint}, \texttt{complex\_modulus\_identity}, \texttt{domain\_angle\_shift\_identity}, and \texttt{strip\_amgm\_comparison};
+  \item a constructively verified multivariate polynomial reflection engine over arbitrary commutative rings (relying only on \texttt{propext}, with zero \texttt{Classical.choice} and zero \texttt{Quot.sound}), proving \texttt{schur\_contraction\_rank\_one}, \texttt{det\_P\_perfect\_square}, \texttt{det\_P\_equals\_v\_sq}, \texttt{trace\_P\_factorization}, \texttt{psi\_reciprocal\_sum}, \texttt{hyperbolic\_midpoint\_mobius}, \texttt{lower\_bound\_operator\_norm}, \texttt{real\_blaschke\_midpoint}, \texttt{complex\_modulus\_identity}, \texttt{domain\_angle\_shift\_identity}, and \texttt{strip\_amgm\_comparison};
   \item all exact integer separation inequalities: \texttt{branch2\_tail\_bound}, \texttt{uniform\_separation\_49\_50}, \texttt{benchmark\_separation\_99\_100}, \texttt{origin\_symmetric\_separation}, and \texttt{strip\_vs\_rectangle\_separation}.
   \end{itemize}}
 \item \texttt{tests/test\_verify.py} runs under \texttt{pytest -W error} with positive checks, adversarial negative controls (rejecting out-of-domain witnesses, testing AST float detection, checking transcendental $|y| < 1$ guards, and confirming equality on $\D$ and $S_{\pi/4}$), and an automated constant-synchronization check matching every numerical constant and box count in \texttt{paper/main.tex} against \texttt{verify/verify\_zero\_float.py}.
@@ -997,6 +987,11 @@ M.~Crouzeix and C.~Palencia,
 \emph{The numerical range is a $(1+\sqrt{2})$-spectral set},
 SIAM J. Matrix Anal. Appl. \textbf{38} (2017), no.~2, 649-655.
 
+\bibitem{Duren1983}
+P.~L.~Duren,
+\emph{Univalent Functions},
+Grundlehren der mathematischen Wissenschaften, vol.~259, Springer, 1983.
+
 \bibitem{HornJohnson1991}
 R.~A.~Horn and C.~R.~Johnson,
 \emph{Topics in Matrix Analysis},
@@ -1016,11 +1011,6 @@ Manuscripta Math. \textbf{16} (1975), 385-394.
 V.~Paulsen,
 \emph{Completely Bounded Maps and Operator Algebras},
 Cambridge Studies in Advanced Mathematics, vol.~78, Cambridge University Press, 2002.
-
-\bibitem{Pommerenke1992}
-C.~Pommerenke,
-\emph{Boundary Behaviour of Conformal Maps},
-Grundlehren der mathematischen Wissenschaften, vol.~299, Springer, 1992.
 
 \end{thebibliography}
 

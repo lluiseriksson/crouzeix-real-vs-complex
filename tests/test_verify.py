@@ -73,14 +73,14 @@ def test_all_zero_float_certificates_and_box_counts():
     assert res["ast"] == (0, 0, 0)
     assert res["c1"]["lb_lo"] > Fraction(1664, 1000)
     assert res["c2"]["psi_lo"] > Fraction(1707, 1000)
-    assert res["c3_49"]["max_hi"] < Fraction(1604, 1000)
-    assert res["c3_99"]["max_hi"] < Fraction(1588, 1000)
-    assert res["c4_49"]["max_hi"] < Fraction(1621, 1000)
-    assert res["c4_99"]["max_hi"] < Fraction(1605, 1000)
+    assert res["c3_49"]["max_hi"] < Fraction(160398244, 10**8) < Fraction(1604, 1000)
+    assert res["c3_99"]["max_hi"] < Fraction(158798486, 10**8) < Fraction(1588, 1000)
+    assert res["c4_49"]["max_hi"] < Fraction(162099528, 10**8) < Fraction(1621, 1000)
+    assert res["c4_99"]["max_hi"] < Fraction(160499313, 10**8) < Fraction(1605, 1000)
     assert res["c5"]["strip_f0_lo"] > Fraction(1587659298, 10**9)
     assert res["c5"]["strip_f0_hi"] < Fraction(158765930, 10**8)
     assert res["c5"]["rect_lo"] > Fraction(171268, 100000)
-    # Verify exact box counts match paper/main.tex
+    # Verify exact box counts and outward-rounded 8-digit upper bounds match paper/main.tex
     tex = (REPO_ROOT / "paper" / "main.tex").read_text(encoding="utf-8")
     for count in [
         res["c1"]["boxes"],
@@ -91,6 +91,8 @@ def test_all_zero_float_certificates_and_box_counts():
         res["c4_99"]["boxes"],
     ]:
         assert str(count) in tex, f"Box count {count} not synchronized in paper/main.tex"
+    for ub in ("1.60398244", "1.58798486", "1.62099528", "1.60499313", "1.47703297"):
+        assert ub in tex, f"Outward-rounded upper bound {ub} missing from paper/main.tex"
 
 
 # ---------------------------------------------------------------------------
